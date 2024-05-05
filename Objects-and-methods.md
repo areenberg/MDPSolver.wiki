@@ -3,7 +3,7 @@ MDPSolver runs on Python but contains a solver developed in C++. This makes the 
 **The MDPSolver workflow:**
 
 1. Create a model object.
-2. Define/choose your MDP model.
+2. Select your MDP model.
 3. Solve the problem (derive an epsilon-optimal policy).
 4. Get the results.
 
@@ -24,6 +24,8 @@ There are several ways to employ an MDP model using MDPSolver. We currently prov
 * A condition-based maintenance problem (soon available).
 
 ## Generic MDP model
+
+Select the generic MDP model with user-specified parameters.
 
 ```python
 mdl.mdp(discount=0.99,
@@ -57,6 +59,7 @@ mdl.mdp(discount=0.99,
 
 # Solve
 
+Derive an epsilon-optimal policy for the selected MDP model.
 
 ```python
 mdl.solve(algorithm="mpi",
