@@ -1,1 +1,12 @@
-Welcome to the MDPSolver wiki!
+# MDPSolver Documentation
+
+Short introduction ...
+
+
+## Features
+
+* ...
+* ...
+
+## How to cite
+
