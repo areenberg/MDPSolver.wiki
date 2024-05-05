@@ -9,7 +9,7 @@ MDPSolver runs on Python but contains a solver developed in C++. This makes the 
 
 # Model object
 
-Use `model()` to create a model object. This is later used for defining your MDP and deriving a policy.
+Use `model()` to create a model object. This object is used for defining your MDP model and deriving its policy.
 
 ```python
 mdl = mdpsolver.model()
