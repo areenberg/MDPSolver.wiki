@@ -89,6 +89,7 @@ mdl.getRuntime()
 ```
 Inputs
 * *None*.
+
 Output
 * `float runtime`: ...
 
@@ -97,5 +98,6 @@ Output
 ```
 Inputs
 * *None*.
+
 Output
 * `float runtime`: ...
