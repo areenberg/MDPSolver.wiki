@@ -17,7 +17,7 @@ mdl = mdpsolver.model()
 
 # Selecting your MDP model
 
-There are several ways to employ an MDP model using MDPSolver. We currently provide the following:
+MDPSolver provides several ways to set up your MDP model. We currently provide the following:
 
 * A custom model where users can import any reward structure and transition probability matrix.  
 * A time-based maintenance problem (soon available).
