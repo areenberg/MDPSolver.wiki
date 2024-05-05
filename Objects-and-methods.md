@@ -1,19 +1,85 @@
+MDPSolver runs on Python but contains a solver developed in C++. This makes the package ideal for large MDPs.
+
+**The MDPSolver workflow:**
+
+1. Create a model object.
+2. Define/choose your MDP model.
+3. Solve the problem (derive an epsilon-optimal policy).
+4. Get the results.
 
 # Model object
 
+Use `model()` to create a model object. This is later used for defining your MDP and deriving a policy.
+
+```python
+mdl = mdpsolver.model()
+```
+
 # Defining the MDP model
 
+There are several ways to employ an MDP model using MDPSolver. We currently provide the following:
+
+* A generic model where users can import any reward structure and transition probability matrix.  
+* A time-based maintenance problem (soon available).
+* A condition-based maintenance problem (soon available).
+
 ## Generic MDP model
+
+```python
+mdl.mdp(discount=0.99,
+        rewards=list(),
+        rewardsElementwise=list(),
+        rewardsFromFile="rewards.csv",
+        tranMatWithZeros=list(),
+        tranMatElementwise=list(),
+        tranMatProbs=list(),
+        tranMatColumns=list(),
+        tranMatFromFile="transitions.csv")
+```
+
+* `float discount`: ...
+* `list rewards`: ...
+* `list rewardsElementwise`: ...
+* `string rewardsFromFile`: ...
+* `list tranMatWithZeros`: ...
+* `list tranMatElementwise`: ...
+* `list tranMatProbs`: ...
+* `list tranMatColumns`: ...
+* `string tranMatFromFile`: ...
 
 ## Specific MDP models
 
 ### Time-based maintenance
-...
+*Soon available.*
 
 ### Condition-based maintenance
-...
+*Soon available.*
 
 # Solve
+
+
+```python
+solve(algorithm="mpi",
+      tolerance=1e-3,
+      update="standard",
+      parIterLim=100,
+      SORrelaxation=1.0,
+      initPolicy=list(),
+      initValueVector=list(),
+      verbose=False,
+      postProcessing=True,
+      makeFinalCheck=True)
+```
+* `algorithm`: ...
+* `tolerance`: ...
+* `update`: ...
+* `parIterLim`: ...
+* `SORrelaxation`: ...
+* `initPolicy`: ...
+* `initValueVector`: ...
+* `verbose`: ...
+* `postProcessing`: ...
+* `makeFinalCheck`: ...
 
 # Output
 
