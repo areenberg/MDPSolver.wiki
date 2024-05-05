@@ -1,2 +1,7 @@
-# Get quickly started with MDPSolver
+...
 
+# A small example
+
+
+
+# Sparse transition matrix
