@@ -15,17 +15,17 @@ Use `model()` to create a model object. This object is used for defining your MD
 mdl = mdpsolver.model()
 ```
 
-# Defining the MDP model
+# Selecting your MDP model
 
 There are several ways to employ an MDP model using MDPSolver. We currently provide the following:
 
-* A generic model where users can import any reward structure and transition probability matrix.  
+* A custom model where users can import any reward structure and transition probability matrix.  
 * A time-based maintenance problem (soon available).
 * A condition-based maintenance problem (soon available).
 
-## Generic MDP model
+## Custom MDP model
 
-Select the generic MDP model with user-specified parameters.
+Select the custom MDP model with user-specified parameters.
 
 ```python
 mdl.mdp(discount=0.99,
@@ -49,7 +49,7 @@ mdl.mdp(discount=0.99,
 * `list tranMatColumns`: ...
 * `string tranMatFromFile`: ...
 
-## Specific MDP models
+## Built-in models
 
 ### Time-based maintenance
 *Soon available.*
