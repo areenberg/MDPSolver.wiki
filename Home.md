@@ -1,12 +1,10 @@
-# MDPSolver Documentation
 
 Short introduction ...
 
-
-## Features
+# Features
 
 * ...
 * ...
 
-## How to cite
+# How to cite
 
