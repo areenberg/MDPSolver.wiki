@@ -40,14 +40,14 @@ mdl.mdp(discount=0.99,
 ```
 
 * `float discount`: The discount. Should be less than 1 and larger than 0.
-* `list rewards`: A 2D-list containing the reward (`float`) of a particular action in a particular state. The first index (rows) defines the states, and the second index (columns) defines the actions, e.g. `r = rewards[sidx][aidx]`. Note that states *do not* need to contain the same number of actions.
+* `list rewards`: A 2D-list containing the reward (`float`) of a particular action in a particular state. The first index (rows) define the state, and the second index (columns) defines the action, e.g. `r = rewards[sidx][aidx]`. Note that states *do not* need to contain the same number of actions.
 * `list rewardsElementwise`: Alternative reward format. A 2D-list where each row corresponds to a combination of a state and an action. The 2D-list always contains three columns. Column 1: State indices (`int`), Column 2: Action indices (`int`), Column 3: Rewards (`float`). For instance, `r = rewardsElementwise[i][2]`, where if all states contain the same number of actions `i = sidx*nActions + aidx`.
-* `string rewardsFromFile`: Load the rewards from a comma-separated (`,`) file, e.g. rewardsFromFile = "rewards.csv". This can be useful for several reasons: (1) If you want to generate the reward structure in a different software, (2) if you want to store your reward structure for later use, and (3) if your MDP model is large.
-* `list tranMatWithZeros`: ...
-* `list tranMatElementwise`: ...
-* `list tranMatProbs`: ...
-* `list tranMatColumns`: ...
-* `string tranMatFromFile`: ...
+* `string rewardsFromFile`: Load the rewards from a comma-separated (`,`) file, e.g. `rewardsFromFile = "rewards.csv"`. This can be useful for several reasons: (1) If you want to generate the reward structure in a different software, (2) if you want to store your reward structure for later use, and (3) if your MDP model is large. We assume the file follows the elementwise format, described above, and contains a header on the first line, e.g. `state,action,reward`.
+* `list tranMatWithZeros`: A 3D-list containing the transition probabilities. The first index defines the current state, the second index defines the selected action, and the third index defines the next state, e.g. `p = tranMatWithZeros`[sidx][aidx][jidx]`. Note that this format includes elements that are 0.
+* `list tranMatElementwise`: Sparse transition probabilities **(option 1)**. A 2D-list where each row corresponds to a combination of a current state, an action, and a next state. The 2D-list always contains four columns. Column 1: Current state indices (`int`), Column 2: Action indices (`int`), Column 3: Next state indices (`int`), Column 4: The (non-zero) transition probability (`float`). See the example in our *Quick start guide*.
+* `list tranMatProbs`: Sparse transition probabilities **(option 2, part 1)**. A 3D-list containing the non-zero transition probabilities. Corresponds to the option `tranMatWithZeros`, but excludes all elements that are zero. The first index defines the current state, the second index defines the selected action, and the third index is a sequence-index, e.g. `p = tranMatProbs`[sidx][aidx][i]`. See the example in our *Quick start guide*.
+* `list tranMatColumns`: Sparse transition probabilities **(option 2, part 2)**. A 3D-list containing the **columns** of the non-zero transition probabilities defined in the list `tranMatProbs` (see above). The first index defines the current state, the second index defines the selected action, and the third index is a sequence-index, e.g. `c = tranMatProbs`[sidx][aidx][i]`. See the example in our *Quick start guide*.
+* `string tranMatFromFile`: Load the transition probabilities from a comma-separated (`,`) file, e.g. `tranMatFromFile = "transitions.csv"`. This can be useful for several reasons: (1) If you want to generate the transition probabilities in a different software, (2) if you want to store your transition probabilities, and (3) if your MDP model is large. We assume the file follows the elementwise format (see `tranMatElementwise`), and contains a header on the first line, e.g. `from_state,action,to_state`.
 
 ## Built-in models
 
