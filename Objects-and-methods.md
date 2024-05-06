@@ -28,7 +28,7 @@ MDPSolver provides several ways to set up your MDP model. We currently provide t
 Select the custom MDP model with user-specified parameters.
 
 ```python
-mdl.mdp(discount=0.99,
+void mdp(discount=0.99,
         rewards=list(),
         rewardsElementwise=list(),
         rewardsFromFile="rewards.csv",
@@ -62,7 +62,7 @@ mdl.mdp(discount=0.99,
 Derive an epsilon-optimal policy for the selected MDP model.
 
 ```python
-mdl.solve(algorithm="mpi",
+void solve(algorithm="mpi",
       tolerance=1e-3,
       update="standard",
       parIterLim=100,
@@ -87,20 +87,40 @@ mdl.solve(algorithm="mpi",
 
 # Output
 
+Returns the runtime in milliseconds.
 ```python
-mdl.getRuntime()
+float getRuntime()
 ```
-Inputs
-* *None*.
 
-Output
-* `float runtime`: ...
+Prints the entire policy in the terminal.
+```python
+void printPolicy()
+```    
+
+Prints the entire value vector in the terminal.
+```python
+void printValueVector()
+```
 
 ```python
-...
+int getAction(stateIndex=0)
 ```
-Inputs
-* *None*.
 
-Output
-* `float runtime`: ...
+```python
+float getValue(stateIndex=0)
+```    
+
+```python
+list getPolicy()
+```    
+
+```python
+list getValueVector()
+```    
+
+```python
+void saveToFile(fileName="result.csv",type="policy")
+```
+
+
+
