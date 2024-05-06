@@ -59,7 +59,7 @@ void mdp(discount=0.99,
 
 # Solve
 
-Derive an epsilon-optimal policy for the selected MDP model.
+Derive an $\epsilon$-optimal policy for the selected MDP model.
 
 ```python
 void solve(algorithm="mpi",
