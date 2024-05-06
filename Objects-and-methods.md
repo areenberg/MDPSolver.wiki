@@ -75,15 +75,15 @@ mdl.solve(algorithm="mpi",
 ```
 
 * `string algorithm`: The optimization algorithm. Choose between `"mpi"` (modified policy iteration), `"pi"` (policy iteration), and `"vi"` (value iteration).
-* `float tolerance`: The tolerance (epsilon) employed in the optimization of the policy. 
+* `float tolerance`: The tolerance (often denoted $\epsilon$) employed in the optimization of the policy. Must be chosen such that $0 < \epsilon < 1$.
 * `string update`: The value-update method. Choose between `"standard"`, `"gs"` (Gauss-Seidel), and `"sor"` (successive over-relaxation). Choosing `"standard"` employs the span norm optimality criterion, whereas `"gs"` and `"sor"` employ the supremum norm optimality criterion. 
 * `int parIterLim`: The partial evaluation limit employed in the *modified policy iteration* algorithm.
 * `float SORrelaxation`: The relaxation parameter (often denoted $\omega$) employed in the *successive over-relaxation* value-update method. Should be chosen such that $0 < \omega < 2$.
-* `list initPolicy`: ...
-* `list initValueVector`: ...
-* `bool verbose`: ...
-* `bool postProcessing`: ...
-* `bool makeFinalCheck`: ...
+* `list initPolicy`: A 1D-list defining the initial policy. Each element contains the action index (`int`) of the state, i.e. `aidx = initPolicy[sidx]`. This option can be used for "warm starting" the optimization procedure.
+* `list initValueVector`: A 1D-list defining the initial value vector. Each element contains the value (`float`) of the state, i.e. `val = initValueVector[sidx]`. This option can be used for "warm starting" the optimization procedure.
+* `bool verbose`: Turn on/off verbose. 
+* `bool postProcessing`: Turn on/off a post processing of the value vector. If the span norm was employed, then to obtain correct estimates of the values, a post processing of the value vector is required. This process does not affect the policy and can, therefore, be turned off if the user is only interested in the resulting policy.
+* `bool makeFinalCheck`: Turn on/off a final check of the value vector. This process checks if the resulting values are reasonable.
 
 # Output
 
