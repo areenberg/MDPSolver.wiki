@@ -94,24 +94,22 @@ tranMatColumns = [[[0,1],[0,1]],
 
 **(3) Load the elementwise representation from a file:**
 
-```python
-mdl.mdp(discount=0.8,
-        rewards=rewards,
-        tranMatFromFile="transitions.csv")
-```
-
 **transitions.csv**
-```csv
-stateFrom,action,stateTo,probability
-0,0,0,0.8333333333333334
-0,0,101,0.16666666666666663
-0,1,0,0.0102880658436214
-0,1,1,0.823045267489712
-0,1,101,0.002057613168724279
-0,1,102,0.16460905349794233
-1,0,0,0.0102880658436214
-1,0,1,0.823045267489712
-...
-...
 ```
-
+stateFrom,action,stateTo,probability
+0,0,0,0.9
+0,0,1,0.1
+0,1,0,0.1
+0,1,1,0.9
+1,0,0,0.4
+1,0,1,0.5
+1,0,2,0.1
+1,1,0,0.3
+1,1,1,0.5
+1,1,2,0.2
+2,0,0,0.2
+2,0,1,0.2
+2,0,2,0.6
+2,1,0,0.5
+2,1,1,0.5
+```
