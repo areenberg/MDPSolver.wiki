@@ -129,6 +129,6 @@ Save the optimized policy or value vector in a comma-separated file.
 void saveToFile(fileName="result.csv",type="policy")
 ```
 * `string fileName`: The name of the file.
-* `string type`: Use `"policy"` to save the policy and `"valueVector"` to save the value vector.
+* `string type`: Use `"policy"` or `"p"` to save the policy and `"value"` or `"v"` to save the value vector.
 
 
