@@ -78,6 +78,10 @@ tranMatElementwise = [[0,0,0,0.9],
                       [2,0,2,0.6],
                       [2,1,0,0.5],
                       [2,1,1,0.5]]
+
+mdl.mdp(discount=0.8,
+        rewards=rewards,
+        tranMatElementwise=tranMatElementwise)
 ```
 
 **(2) Probabilities and column indices in separate lists:**
@@ -90,6 +94,11 @@ tranMatProbs = [[[0.9,0.1],[0.1,0.9]],
 tranMatColumns = [[[0,1],[0,1]],
                 [[0,1,2],[0,1,2]],
                 [[0,1,2],[0,1]]]
+
+mdl.mdp(discount=0.8,
+        rewards=rewards,
+        tranMatProbs=tranMatProbs,
+        tranMatColumns=tranMatColumns)
 ```
 
 **(3) Load the elementwise representation from a file:**
@@ -112,4 +121,10 @@ stateFrom,action,stateTo,probability
 2,0,2,0.6
 2,1,0,0.5
 2,1,1,0.5
+```
+
+```python
+mdl.mdp(discount=0.8,
+        rewards=rewards,
+        tranMatFromFile="transitions.csv")
 ```
