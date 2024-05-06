@@ -87,21 +87,6 @@ void solve(algorithm="mpi",
 
 # Output
 
-Return the runtime in milliseconds.
-```python
-float getRuntime()
-```
-
-Print the entire policy in the terminal.
-```python
-void printPolicy()
-```    
-
-Print the entire value vector in the terminal.
-```python
-void printValueVector()
-```
-
 Return an action from the optimized policy.
 ```python
 int getAction(stateIndex=0)
@@ -122,7 +107,17 @@ list getPolicy()
 Return the entire value vector.
 ```python
 list getValueVector()
+```
+
+Print the entire policy in the terminal.
+```python
+void printPolicy()
 ```    
+
+Print the entire value vector in the terminal.
+```python
+void printValueVector()
+```
 
 Save the optimized policy or value vector in a comma-separated file.
 ```python
@@ -130,5 +125,11 @@ void saveToFile(fileName="result.csv",type="policy")
 ```
 * `string fileName`: The name of the file.
 * `string type`: Use `"policy"` or `"p"` to save the policy and `"value"` or `"v"` to save the value vector.
+
+Return the runtime in milliseconds.
+```python
+float getRuntime()
+```
+
 
 
