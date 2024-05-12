@@ -85,7 +85,7 @@ void solve(algorithm="mpi",
 * `bool verbose`: Turn on/off verbose. 
 * `bool postProcessing`: Turn on/off a post processing of the value vector. If the span norm was employed, then to obtain correct estimates of the values, a post processing of the value vector is required. This process does not affect the policy and can, therefore, be turned off if the user is only interested in the resulting policy.
 * `bool makeFinalCheck`: Turn on/off a final check of the value vector. This process checks if the resulting values are reasonable.
-* `bool parallel`: Turn on/off parallel computing. This option is only available for the custom MDP model and with `"standard"` updates.
+* `bool parallel`: Turn on/off parallel computing. This option is only available for the custom MDP model with `"standard"` updates.
 
 # Output
 
