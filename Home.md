@@ -11,7 +11,7 @@ MDPSolver (`mdpsolver`) is a Python package for Markov Decision Processes (MDPs)
 * Three optimization algorithms: *Value iteration*, *Policy iteration*, and *Modified policy iteration* (default).
 * Three value-update methods: *Standard* (default), *Gauss–Seidel*, *Successive over-relaxation*.
 * Uses *span* norm or *supremum* norm stopping criterion (depending on the chosen update method).
-* Includes support for sparse matrices.
+* Supports sparse matrices and parallel computing.
 * Operating systems: Windows and Linux.
 
 # How to install
