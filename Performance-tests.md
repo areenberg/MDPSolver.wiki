@@ -26,7 +26,7 @@ In general, MDPSolver performed better as the number of states and the sparsity 
 <pre>
 
 
-<\pre>
+</pre>
 
 *Figure 1: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Policy Iteration algorithm.*
 
