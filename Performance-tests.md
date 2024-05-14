@@ -1,4 +1,4 @@
-We used the *pymdptoolbox* as a benchmark for the performance of MDPSolver. Our tests included three optimization algorithms: *Value Iteration*, *Policy Iteration* and *Modified Policy Iteration* with standard value-updates. We did not test the other value-update methods, since in the pymdptoolxbox, successive over-relaxation was not available and Gauss-Seidel was only available for Value Iteration. Moreover, in the pymdptoolxbox, the Gauss-Seidel Value Iteration employs the span norm stopping criterion, whereas MDPSolver only employs the span norm for standard value-updates. Thus, we only tested algorithms that were directly comparable.
+We used the *pymdptoolbox* as a benchmark for the performance of MDPSolver. Our tests included three optimization algorithms: *Value Iteration* (VI), *Policy Iteration* (PI), and *Modified Policy Iteration* (MPI) with standard value-updates. We did not test the other value-update methods, since in the pymdptoolxbox, successive over-relaxation was not available and Gauss-Seidel was only available for VI. Moreover, in the pymdptoolxbox, the Gauss-Seidel VI employs the span norm stopping criterion, whereas MDPSolver only employs the span norm for standard value-updates. Thus, we only tested algorithms that were directly comparable.
 
 We tested the three algorithms on randomly generated MDP problems with exponentially distributed transition probabilities and normally distributed rewards. The column indices (next states) were sampled from a uniform distribution. Each randomly sampled MDP problem employed a constant action space as is the only option for the pymdptoolbox. The size of the (constant) action space was uniformly sampled between 2 and 10. The tests included three levels of state space sizes (2500, 5000, and 10000) and three levels of transition matrix sparsities (80%, 90%, and 99%). We sampled 20 MDP problems for each combination of a state space size and sparsity.
 
@@ -7,6 +7,9 @@ We tested the three algorithms on randomly generated MDP problems with exponenti
 * Sparsities: 80%, 90%, 99%.
 * Action space sizes: 2-10 (uniformly sampled).
 * Sampled MDP problems for each state space size and sparsity: 20.
+* Discount: 0.99.
+* Tolerance ($\epsilon$): 0.001.
+* Partial evaluation limit: 100 (only used by MPI).
 
 # Results
 
