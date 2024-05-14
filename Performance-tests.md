@@ -15,7 +15,7 @@ We tested the three algorithms on randomly generated MDP problems with exponenti
 
 **Brief Overview:**
 
-Our Policy Iteration algorithm was up to **335x** faster than the same algorithm in pymdptoolbox. For the Modified Policy Iteration algorithm, the speedup was up to **291x**, and for the Value Iteration algorithm, the speedup up was up to **4x**.  
+Our Policy Iteration algorithm was up to **335x** faster than the same algorithm in pymdptoolbox. For the Modified Policy Iteration algorithm, the speedup was up to **291x**, and for the Value Iteration algorithm, the speedup was up to **4x**.  
 
 **Details:**
 
