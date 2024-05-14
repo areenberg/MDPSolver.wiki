@@ -25,20 +25,23 @@ In general, MDPSolver performed better as the number of states and the sparsity 
 
 
 
+*Figure 1: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Policy Iteration algorithm.*
+
 <h1 align="center">
 <img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/pi_test.png" width="800" title="Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Policy Iteration algorithm.">
 </h1><br>
-*Figure 1: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Policy Iteration algorithm.*
+
+*Figure 2: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Modified Policy Iteration algorithm.*
 
 <h1 align="center">
 <img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/mpi_test.png" title="Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Modified Policy Iteration algorithm." width="800">
 </h1><br>
-*Figure 2: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Modified Policy Iteration algorithm.*
+
+*Figure 3: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Value Iteration algorithm.*
 
 <h1 align="center">
 <img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/vi_test.png" title="Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Value Iteration algorithm." width="800">
 </h1><br>
-*Figure 3: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Value Iteration algorithm.*
 
 
 # Test Environment
