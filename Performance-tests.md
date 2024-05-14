@@ -13,6 +13,12 @@ We tested the three algorithms on randomly generated MDP problems with exponenti
 
 # Results
 
+**Brief Overview:**
+
+Our Policy Iteration algorithm was up to **335x** faster than the same algorithm in pymdptoolbox. For the Modified Policy Iteration algorithm, the speedup was up to **291x**, and for the Value Iteration algorithm, the speedup up was up to **4x**.  
+
+**Details:**
+
 We validated the performance of MDPSolver by dividing the runtime of pymdptoolbox with the runtime of MDPSolver for the same MDP and algorithm. That is, we calculated the performance as $\delta = r_1 / r_2$, where $r_1$ is the runtime of pymdptoolbox, and $r_2$ the runtime of MDPSolver. If $r_1 > r_2$, MDPSolver outperforms the runtime of pymdptoolbox by a factor of $\delta$. 
 
 In general, MDPSolver performed better as the number of states and the sparsity increased, except for the VI algorithm, which exhibited somewhat constant performance. The details of each algorithm follow below.
