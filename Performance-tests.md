@@ -8,7 +8,7 @@ We tested the three algorithms on randomly generated MDP problems with exponenti
 * Action space sizes: 2-10 (uniformly sampled).
 * Sampled MDP problems for each state space size and sparsity: 20.
 * Discount: 0.99.
-* Tolerance ($\epsilon$): 0.001.
+* Tolerance ($\epsilon$): 1e-3 (1e-4 for PI).
 * Partial evaluation limit: 100 (only used by MPI).
 
 # Results
