@@ -12,3 +12,10 @@ We tested the three algorithms on randomly generated MDP problems with exponenti
 
 
 # Test Environment
+
+* Operating System: Windows 11.
+* Processor: AMD Ryzen 9 5900X 12-Core Processor 3.70 GHz.
+* Memory (RAM): 32GB
+* Python version: 3.12.3.
+* MDPSolver version: 0.9.5.
+* pymdptoolbox version: 4.0b3.
