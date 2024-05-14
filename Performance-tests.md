@@ -23,7 +23,10 @@ In general, MDPSolver performed better as the number of states and the sparsity 
 
 **Value Iteration:** MDPSolver outperformed pymdptoolbox by an average factor between **1.4** (State space size: 2500, Sparsity: 80%) and **3.8** (State space size: 2500, Sparsity: 99%). Figure 3 illustrates boxplots of the performance tests for the VI algorithm.  
 
+<pre>
 
+
+<\pre>
 
 *Figure 1: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Policy Iteration algorithm.*
 
