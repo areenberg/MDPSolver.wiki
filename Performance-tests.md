@@ -24,23 +24,22 @@ In general, MDPSolver performed better as the number of states and the sparsity 
 **Value Iteration:** MDPSolver outperformed pymdptoolbox by an average factor between **1.4** (State space size: 2500, Sparsity: 80%) and **3.8** (State space size: 2500, Sparsity: 99%). Figure 3 illustrates boxplots of the performance tests for the VI algorithm.  
 
 
-**Figure 1:** Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Policy Iteration algorithm.
 
 <h1 align="center">
-<img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/pi_test.png" width="800">
+<img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/pi_test.png" width="800" title="Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Policy Iteration algorithm.">
 </h1><br>
-
-**Figure 2:** Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Modified Policy Iteration algorithm.
+*Figure 1: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Policy Iteration algorithm.*
 
 <h1 align="center">
-<img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/mpi_test.png" width="800">
+<img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/mpi_test.png" title="Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Modified Policy Iteration algorithm." width="800">
 </h1><br>
-
-**Figure 3:** Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Value Iteration algorithm.
+*Figure 2: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Modified Policy Iteration algorithm.*
 
 <h1 align="center">
-<img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/vi_test.png" width="800">
+<img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/vi_test.png" title="Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Value Iteration algorithm." width="800">
 </h1><br>
+*Figure 3: Relative runtime of *pymdptoolbox* compared to *MDPSolver* for the Value Iteration algorithm.*
+
 
 # Test Environment
 
