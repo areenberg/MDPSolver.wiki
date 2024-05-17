@@ -30,7 +30,7 @@ After the installation, MDPSolver works *out of the box*.
 
 Requires [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (17.9) with MSVC C++ compiler and libraries installed (see below).
 
-<img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/visualstudioinstaller.png" alt="Logo" width="180">
+<img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/visualstudioinstaller.png" alt="Logo" width="300">
 
 After installing Visual Studio (incl. MSVC C++ compiler and libraries), install directly from PyPI with:
 
