@@ -16,6 +16,20 @@ MDPSolver (`mdpsolver`) is a Python package for Markov Decision Processes (MDPs)
 
 # How to install
 
+## Linux
+
+Works *out of the box* with Python 3.10.
+
+```
+pip install mdpsolver
+```
+
+## Windows
+
+Requires [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (17.9) with MSVC C++ compiler and libraries installed.
+
+After installing Visual Studio (incl. MSVC compiler and libraries), run
+
 ```
 pip install mdpsolver
 ```
