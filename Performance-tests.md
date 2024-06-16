@@ -58,5 +58,5 @@ In general, MDPSolver performed better as the number of states and the sparsity 
 * Processor: AMD Ryzen 9 5900X 12-Core Processor 3.70 GHz.
 * Memory (RAM): 32GB
 * Python version: 3.12.3.
-* MDPSolver version: 0.9.6.
+* MDPSolver version: 0.9.7.
 * pymdptoolbox version: 4.0b3.
