@@ -39,7 +39,7 @@ void mdp(discount=0.99,
         tranMatFromFile="transitions.csv")
 ```
 
-* `float discount`: The discount (often denoted $\lambda$). Must be chosen such that $0 < \lambda < 1$.
+* `float discount`: The discount (often denoted $\lambda$). Must be chosen such that $0 < \lambda < 1$. Note: Only applicable to the discounted reward optimality criterion (see the `solve` method below). 
 * `list rewards`: A 2D-list containing the reward (`float`) of a particular action in a particular state. The first index (rows) define the state, and the second index (columns) defines the action, e.g. `r = rewards[sidx][aidx]`. Note that states *do not* need to contain the same number of actions.
 * `list rewardsElementwise`: Alternative reward format. A 2D-list where each row corresponds to a combination of a state and an action. The 2D-list always contains three columns. Column 1: State indices (`int`), Column 2: Action indices (`int`), Column 3: Rewards (`float`). For instance, `r = rewardsElementwise[i][2]`, where if all states contain the same number of actions `i = sidx*nActions + aidx`.
 * `string rewardsFromFile`: Load the rewards from a comma-separated (`,`) file, e.g. `rewardsFromFile = "rewards.csv"`. This can be useful for several reasons: (1) If you want to generate the reward structure in a different software, (2) if you want to store your reward structure for later use, and (3) if your MDP model is large. We assume the file follows the elementwise format, described above, and contains a header on the first line, e.g. `state,action,reward`.
@@ -65,6 +65,7 @@ Derive an $\epsilon$-optimal policy for the selected MDP model.
 void solve(algorithm="mpi",
       tolerance=1e-3,
       update="standard",
+      criterion="discounted",
       parIterLim=100,
       SORrelaxation=1.0,
       initPolicy=list(),
@@ -78,6 +79,7 @@ void solve(algorithm="mpi",
 * `string algorithm`: The optimization algorithm. Choose between `"mpi"` (modified policy iteration), `"pi"` (policy iteration), and `"vi"` (value iteration).
 * `float tolerance`: The tolerance (often denoted $\epsilon$) employed in the optimization of the policy. Must be chosen such that $0 < \epsilon < 1$.
 * `string update`: The value-update method. Choose between `"standard"`, `"gs"` (Gauss-Seidel), and `"sor"` (successive over-relaxation). Choosing `"standard"` employs the span norm optimality criterion, whereas `"gs"` and `"sor"` employ the supremum norm optimality criterion. 
+* `string criterion`: The optimality criterion. Choose between `"discounted"` and `"average"` reward. 
 * `int parIterLim`: The partial evaluation limit employed in the *modified policy iteration* algorithm.
 * `float SORrelaxation`: The relaxation parameter (often denoted $\omega$) employed in the *successive over-relaxation* value-update method. Should be chosen such that $0 < \omega < 2$.
 * `list initPolicy`: A 1D-list defining the initial policy. Each element contains the action index (`int`) of the state, i.e. `aidx = initPolicy[sidx]`. This option can be used for "warm starting" the optimization procedure.
