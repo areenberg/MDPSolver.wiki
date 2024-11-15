@@ -43,7 +43,7 @@ pip install mdpsolver
 
 * Operating systems: Windows and Linux.
 * Windows users must install Visual Studio 2022 incl. the MSVC C++ compiler (see the installation instructions above).
-* MDPSolver has only been tested on Windows 11 and Ubuntu 22.04.5 LTS.
+* MDPSolver has been tested on Windows 11 and Ubuntu 22.04.5 LTS.
 * Linux users must ensure that GLIBC 2.32 or newer is installed (check your version with `ldd --version`).
 
 # How to cite
