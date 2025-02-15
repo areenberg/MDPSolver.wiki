@@ -1,4 +1,4 @@
-Anyone is welcome to contribute to MDPSolver! The following contains a short description of how to add features, raise issues, and contact the authors.
+Everyone is welcome to contribute to MDPSolver! The following contains a short description of how to add features, raise issues, and contact the authors.
 
 # Adding features
 
