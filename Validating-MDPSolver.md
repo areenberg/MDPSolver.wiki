@@ -2,7 +2,7 @@ This section briefly describes how to test and ensure that MPDSolver produces th
 
 # How to run the tests
 
-Start by ensuring that MDPSolver has been correctly downloaded and installed (see the section on how to install MDPSolver), e.g. by running `pip show mdpsolver` in the terminal followed by `import mdpsolver` within Python.
+Start by ensuring that MDPSolver has been correctly downloaded and installed (see the section on how to [install MDPSolver](https://github.com/areenberg/MDPSolver/wiki#how-to-install)), e.g. by running `pip show mdpsolver` in the terminal followed by `import mdpsolver` within Python.
 
 Now follow these steps to ensure that MDPSolver correctly computes the policy and value vector for a given MDP problem:
 1. Clone the MDPSolver [repository](https://github.com/areenberg/MDPSolver).
