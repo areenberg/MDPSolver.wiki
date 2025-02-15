@@ -23,7 +23,7 @@ g++ -O3 -fopenmp -shared -std=c++11 -fPIC `python3 -m pybind11 --includes` *.cpp
 1. Install [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (17.9) with MSVC C++ compiler and libraries.
 2. Install [CMake](https://cmake.org/download/).
 3. Install pybind11: `pip install pybind11`.
-4. Create a text file named `CMakeLists.txt` containing:
+4. Navigate to `CPP_Source_Code` and create a text file named `CMakeLists.txt` containing:
 ```
 cmake_minimum_required(VERSION 3.12)
 
