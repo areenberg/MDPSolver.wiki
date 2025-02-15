@@ -22,7 +22,8 @@ g++ -O3 -fopenmp -shared -std=c++11 -fPIC `python3 -m pybind11 --includes` *.cpp
 
 1. Install [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (17.9) with MSVC C++ compiler and libraries.
 2. Install [CMake](https://cmake.org/download/).
-3. Create a text file named `CMakeLists.txt` containing:
+3. Install pybind11: `pip install pybind11`.
+4. Create a text file named `CMakeLists.txt` containing:
 ```
 cmake_minimum_required(VERSION 3.12)
 
@@ -43,7 +44,7 @@ if(OpenMP_CXX_FOUND)
     target_link_libraries(solvermodule PUBLIC OpenMP::OpenMP_CXX)
 endif()
 ```
-4. Run the following commands from the command prompt:
+5. Run the following commands from the command prompt:
 ```
 mkdir build
 
@@ -53,7 +54,7 @@ cmake ..
 
 cmake --build . --config Release
 ```
-5. This will create a PYD-file containing the compiled module. Move the PYD-file to `Python/src/mdpsolver`.
+6. This will create a PYD-file containing the compiled module. Move the PYD-file to `Python/src/mdpsolver`.
 
 ## Testing your code
 
