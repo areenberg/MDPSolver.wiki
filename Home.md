@@ -35,9 +35,9 @@ Some users will encounter the `version 'GLIBC_2.32' not found` error when attemp
 2. Install pybind11: `pip install pybind11`.
 3. Clone the repository for MDPSolver and navigate to `CPP_Source_Code`.
 4. Assuming you have g++ installed, compile the SO-file by running:
-``
+```
 g++ -O3 -fopenmp -shared -std=c++11 -fPIC `python3 -m pybind11 --includes` *.cpp -o solvermodule`python3-config --extension-suffix`
-``
+```
 5. You should now see an SO-file `solvermodule.cpython-310-x86_64-linux-gnu.so`. Use `pip show mdpsolver` to locate the package on your machine (e.g. `.local/lib/python3.10/site-packages/mdpsolver/`).
 6. Navigate to the directory of MDPSolver and replace the SO-file.
 
