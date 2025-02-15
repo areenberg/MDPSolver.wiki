@@ -25,7 +25,7 @@ Install directly from PyPI with:
 pip install mdpsolver
 ```
 
-MDPSolver works *out of the box* on Ubuntu 22 or newer.
+MDPSolver works *out of the box* on Ubuntu 22 and newer.
 
 ### GLIBC not found
 
