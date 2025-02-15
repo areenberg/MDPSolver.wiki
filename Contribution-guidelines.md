@@ -1,4 +1,4 @@
-This section describes the guidelines for anyone wanting to contribute or make modifications to MDPSolver.
+Anyone is welcome to contribute to MDPSolver! The following contains a short description of how to add features, raise issues, and contact the authors.
 
 # Adding features
 
@@ -6,9 +6,58 @@ MDPSolver consists of a C++-based optimization module (for deriving the policy a
 
 ## Compiling the C++ module
 
+Follow these steps to compile the optimization module:
+
+**Linux**
+
+1. Install `python3.10-config` by running `sudo apt-get install python3.10-dev`.
+2. Install pybind11: `pip install pybind11`.
+3. Navigate to `CPP_Source_Code` and run:
+```
+g++ -O3 -fopenmp -shared -std=c++11 -fPIC `python3 -m pybind11 --includes` *.cpp -o solvermodule`python3-config --extension-suffix`
+```
+4. Move the SO-file (e.g. `solvermodule.cpython-310-x86_64-linux-gnu.so`) to `Python/src/mdpsolver`.
+
+**Windows**
+
+1. Install [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (17.9) with MSVC C++ compiler and libraries.
+2. Install [CMake](https://cmake.org/download/).
+3. Create a text file named `CMakeLists.txt` containing:
+```
+cmake_minimum_required(VERSION 3.12)
+
+project(solvermodule)
+
+add_subdirectory(pybind11)
+
+file(GLOB SOURCES "*.cpp")
+
+pybind11_add_module(solvermodule ${SOURCES})
+
+set_target_properties(solvermodule PROPERTIES CXX_STANDARD 11)
+
+#Include OpenMP
+find_package(OpenMP)
+if(OpenMP_CXX_FOUND)
+    target_compile_options(solvermodule PRIVATE "$<$<CXX_COMPILER_ID:MSVC>:/openmp:llvm>")
+    target_link_libraries(solvermodule PUBLIC OpenMP::OpenMP_CXX)
+endif()
+```
+4. Run the following commands from the command prompt:
+```
+mkdir build
+
+cd build
+
+cmake ..
+
+cmake --build . --config Release
+```
+5. This will create a PYD-file containing the compiled module. Move the PYD-file to `Python/src/mdpsolver`.
 
 ## Testing your code
 
+Follow [these guidelines](https://github.com/areenberg/MDPSolver/wiki/Validating-MDPSolver) to test your code.
 
 # Contributing to MDPSolver
 
