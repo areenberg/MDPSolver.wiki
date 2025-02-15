@@ -70,3 +70,4 @@ Bugs and issues can be raised in the [Issues](https://github.com/areenberg/MDPSo
 
 Should you have any questions about how to add features, perform other modifications, or ideas for the direction of MDPSolver, you can always contact the authors:
 * [andersra@live.dk](mailto:andersra@live.dk)
+* [jesperfinkandersen@gmail.com](jesperfinkandersen@gmail.com)
