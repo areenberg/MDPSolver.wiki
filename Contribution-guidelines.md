@@ -2,7 +2,7 @@ This section describes the guidelines for anyone wanting to contribute or make m
 
 # Adding features
 
-...
+MDPSolver consists of a C++-based optimization module (for deriving the policy and value vector) and a Python-based class for communicating with the optimization module. Features can be added to MDPSolver by modifying the C++ code under `CPP_Source_Code` and/or the Python code under `Python/src/mdpsolver`.
 
 ## Compiling the C++ module
 
