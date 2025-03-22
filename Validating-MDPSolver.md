@@ -1,4 +1,4 @@
-This section briefly describes how to test and ensure that MPDSolver produces the expected results.
+This section briefly describes how to test and ensure that MDPSolver produces the expected results.
 
 # How to run the tests
 
