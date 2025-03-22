@@ -10,22 +10,29 @@ Follow these steps to compile the optimization module:
 
 **Linux**
 
-1. Install `python3.10-config` by running `sudo apt-get install python3.10-dev`.
-2. Install pybind11: `pip install pybind11`.
-3. Navigate to `CPP_Source_Code` and run:
+1. Start by creating a Python virtual environment using `conda` (note: replace `python=3.13` with the target Python version):
+```
+conda create --name myenv python=3.13
+conda activate myenv
+```
+2. Install `python3.13-config` by running `sudo apt-get install python3.13-dev`.
+3. Install pybind11: `pip install pybind11`.
+4. Clone MDPSolver: `git clone https://github.com/areenberg/mdpsolver.git`.  
+5. Navigate to `CPP_Source_Code` and run:
 ```
 g++ -O3 -fopenmp -shared -std=c++11 -fPIC `python3 -m pybind11 --includes` *.cpp -o solvermodule`python3-config --extension-suffix`
 ```
-4. Move the SO-file (e.g. `solvermodule.cpython-310-x86_64-linux-gnu.so`) to `Python/src/mdpsolver`.
+6. The above will create an SO-file containing the compiled module. Check that the SO-file exists (e.g. `solvermodule.cpython-313-x86_64-linux-gnu.so`).
 
 **Windows**
 
 1. Install [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (17.9) with MSVC C++ compiler and libraries.
 2. Install [CMake](https://cmake.org/download/).
 3. Install pybind11: `pip install pybind11`.
-4. Navigate to `CPP_Source_Code` and create a text file named `CMakeLists.txt` containing:
+4. Clone MDPSolver: `git clone https://github.com/areenberg/mdpsolver.git`.
+5. Navigate to `CPP_Source_Code` and create a text file named `CMakeLists.txt` containing:
 ```
-cmake_minimum_required(VERSION 3.12)
+cmake_minimum_required(VERSION 3.13)
 
 project(solvermodule)
 
@@ -44,7 +51,9 @@ if(OpenMP_CXX_FOUND)
     target_link_libraries(solvermodule PUBLIC OpenMP::OpenMP_CXX)
 endif()
 ```
-5. Run the following commands from the command prompt:
+Note: replace `cmake_minimum_required(VERSION 3.13)` with the target Python version.
+
+6. Run the following commands from the command prompt:
 ```
 mkdir build
 
@@ -54,7 +63,15 @@ cmake ..
 
 cmake --build . --config Release
 ```
-6. This will create a PYD-file containing the compiled module. Move the PYD-file to `Python/src/mdpsolver`.
+7. This will create a PYD-file containing the compiled module. Check that the PYD-file exists (e.g. `solvermodule.cp313-win_amd64.pyd`).
+
+## Installing the modified C++ module
+
+To install the modified module in MDPSolver (cf. [Compiling the C++ module](https://github.com/areenberg/MDPSolver/wiki/Contribution-guidelines#compiling-the-c-module)): 
+
+1. Install the uploaded version of MDPSolver with `pip install mdpsolver`.
+2. Use `pip show mdpsolver` to locate the package directory (e.g. `.local/lib/python3.13/site-packages/mdpsolver/`).
+3. Copy the SO-file (PYD-file for Windows users) to the directory. 
 
 ## Testing your code
 
