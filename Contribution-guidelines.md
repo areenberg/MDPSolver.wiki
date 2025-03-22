@@ -15,7 +15,7 @@ Follow these steps to compile the optimization module:
 conda create --name myenv python=3.13
 conda activate myenv
 ```
-2. Install `python3.13-config` by running `sudo apt-get install python3.13-dev`.
+2. Install `python3.13-config` (Ubuntu users: `sudo apt-get install python3.13-dev`).
 3. Install pybind11: `pip install pybind11`.
 4. Clone MDPSolver: `git clone https://github.com/areenberg/mdpsolver.git`.  
 5. Navigate to `CPP_Source_Code` and run:
