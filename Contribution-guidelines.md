@@ -69,9 +69,15 @@ cmake --build . --config Release
 
 To install the modified module in MDPSolver (cf. [Compiling the C++ module](https://github.com/areenberg/MDPSolver/wiki/Contribution-guidelines#compiling-the-c-module)): 
 
+**Option 1**
 1. Install the uploaded version of MDPSolver with `pip install mdpsolver`.
 2. Use `pip show mdpsolver` to locate the package directory (e.g. `.local/lib/python3.13/site-packages/mdpsolver/`).
-3. Copy the SO-file (PYD-file for Windows users) to the directory. 
+3. Copy the SO-file (PYD-file for Windows users) to the directory.
+
+**Option 2**
+1. Copy the SO-file (PYD-file for Windows users) to the directory `Python/src/mdpsolver/` in the MDPSolver clone.
+2. The folder `mdpsolver` (located in `Python/src/`) is a Python package containing the modified module. Test this by opening Python in the `Python/src/` directory and running the `import mdpsolver` command.
+ 
 
 ## Testing your code
 
