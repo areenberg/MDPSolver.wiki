@@ -29,7 +29,7 @@ MDPSolver works *out of the box* on Ubuntu 22 and newer.
 
 ### GLIBC not found
 
-Some users will encounter the `version 'GLIBC_2.32' not found` error when attempting to import MDPSolver in Python. In this case, it might help to manually compile and replace the SO-file for the optimization module in the MDPSolver package. Follow [these steps](https://github.com/areenberg/MDPSolver/wiki/Contribution-guidelines#compiling-the-c-module) to compile the module, and [these steps](https://github.com/areenberg/MDPSolver/wiki/Contribution-guidelines#installing-the-modified-c-module) to install the module in the MDPSolver package.
+Some users will encounter the `version 'GLIBC_2.32' not found` error when attempting to import MDPSolver in Python. In this case, it might help to compile and replace the SO-file for the optimization module in the MDPSolver package. Follow [these steps](https://github.com/areenberg/MDPSolver/wiki/Contribution-guidelines#compiling-the-c-module) to compile, install, and test the module.
 
 ## Windows
 
