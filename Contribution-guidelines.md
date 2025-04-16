@@ -34,6 +34,13 @@ g++ -O3 -fopenmp -shared -std=c++11 -fPIC `python3 -m pybind11 --includes` *.cpp
 4. Now navigate to the tests: `cd ../Python/tests`.
 5. Run test 1 with `python3 test1.py` and test 2 with `python3 test2.py`. 
 
+*GLIBC not found*
+
+Users attempting to fix the `version 'GLIBC_2.32' not found` error will have to replace the updated MDPSolver package in `Python/src` with the version installed with `pip install mdpsolver`.
+
+1. Start by locating the `pip` installation of MDPSolver: `pip show mdpsolver` (e.g. `/home/anders/.local/lib/python3.10/site-packages`).
+2. Overwrite the updated package with the version installed by `pip` (e.g. `cp -r Python/src/mdpsolver /home/anders/.local/lib/python3.10/site-packages`).
+
 **Windows**
 
 1. Install [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (17.9) with MSVC C++ compiler and libraries.
