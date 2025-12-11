@@ -52,4 +52,18 @@ pip install mdpsolver
 
 # How to cite
 
-[![DOI](https://zenodo.org/badge/294063917.svg)](https://zenodo.org/badge/latestdoi/294063917)
+*Andersen et al., (2025). MDPSolver: An Efficient Solver for Markov Decision Processes. Journal of Open Source Software, 10(109), 7544, https://doi.org/10.21105/joss.07544*
+
+**BibTeX**
+```
+@article{Andersen2025,
+        doi = {10.21105/joss.07544},
+        url = {https://doi.org/10.21105/joss.07544},
+        year = {2025}, publisher = {The Open Journal},
+        volume = {10},
+        number = {109},
+        pages = {7544},
+        author = {Anders Reenberg Andersen and Jesper Fink Andersen},
+        title = {MDPSolver: An Efficient Solver for Markov Decision Processes},
+        journal = {Journal of Open Source Software} }
+```
