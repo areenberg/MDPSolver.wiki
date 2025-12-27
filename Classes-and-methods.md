@@ -7,7 +7,7 @@ MDPSolver runs on Python but contains a solver developed in C++. This makes the 
 3. Derive an $\epsilon$-optimal policy.
 4. Get the results.
 
-# Model object
+# Model class
 
 Use `model()` to create a model object. This object is used for defining your MDP model and deriving its policy.
 
