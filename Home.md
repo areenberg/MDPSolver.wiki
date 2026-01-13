@@ -25,11 +25,9 @@ Install directly from PyPI with:
 pip install mdpsolver
 ```
 
-MDPSolver works *out of the box* on Ubuntu 22 and newer.
-
 ### GLIBC not found
 
-Some users will encounter the `version 'GLIBC_2.32' not found` error when attempting to import MDPSolver in Python. In this case, it might help to compile and replace the SO-file for the optimization module in the MDPSolver package. Follow [these steps](https://github.com/areenberg/MDPSolver/wiki/Contribution-guidelines#compile-and-install-the-c-module) to compile, install, and test the module.
+Some users will encounter the `version 'GLIBC_2.38' not found` error when attempting to import MDPSolver in Python. The issue can be resolved by manually compiling and replacing the SO-file for the optimization module in the MDPSolver package. Follow [these steps](https://github.com/areenberg/MDPSolver/wiki/Contribution-guidelines#compile-and-install-the-c-module) to compile, install, and test the module.
 
 ## Windows
 
@@ -47,8 +45,7 @@ pip install mdpsolver
 
 * Operating system: Windows or Linux.
 * Windows users must install Visual Studio 2022 incl. the MSVC C++ compiler (see the installation instructions above).
-* MDPSolver has been tested on Windows 11 and Ubuntu 22.04.5 LTS.
-* Linux users must ensure that GLIBC 2.32 or newer is installed (check your version with `ldd --version`).
+* Linux users must ensure that GLIBC 2.38 or newer is installed (check your version with `ldd --version`).
 
 # How to cite
 
