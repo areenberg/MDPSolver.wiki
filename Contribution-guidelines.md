@@ -36,7 +36,7 @@ g++ -O3 -fopenmp -shared -std=c++11 -fPIC `python3 -m pybind11 --includes` *.cpp
 
 *GLIBC not found*
 
-Users attempting to fix the `version 'GLIBC_2.32' not found` error will have to replace the version installed using `pip install mdpsolver` with the updated MDPSolver package located in `Python/src`.
+Users attempting to fix the `version 'GLIBC_2.38' not found` error will have to replace the version installed using `pip install mdpsolver` with the updated MDPSolver package located in `Python/src`.
 
 1. Start by locating the `pip` installation of MDPSolver: `pip show mdpsolver` (e.g. `/home/anders/.local/lib/python3.10/site-packages`).
 2. Overwrite the version installed by `pip` with the updated package (e.g. `cp -r Python/src/mdpsolver /home/anders/.local/lib/python3.10/site-packages`).
