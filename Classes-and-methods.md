@@ -86,7 +86,7 @@ void solve(algorithm="mpi",
 * `list initValueVector`: A 1D-list defining the initial value vector. Each element contains the value (`float`) of the state, i.e. `val = initValueVector[sidx]`. This option can be used for "warm starting" the optimization procedure.
 * `bool verbose`: Turn on/off verbose. 
 * `bool postProcessing`: Turn on/off a post processing of the value vector. If the span norm was employed, then to obtain correct estimates of the values, a post processing of the value vector is required. This process does not affect the policy and can, therefore, be turned off if the user is only interested in the resulting policy.
-* `bool makeFinalCheck`: Turn on/off a final check of the value vector. This process checks if the resulting values are reasonable.
+* `bool makeFinalCheck`: Turn on/off a final check of the value vector feasibility. This process is only used if the discounted reward criterion has been selected.
 * `bool parallel`: Turn on/off parallel computing. This option is only available for the custom MDP model with `"standard"` updates.
 
 # Output
