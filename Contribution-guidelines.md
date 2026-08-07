@@ -38,11 +38,7 @@ python3 test2.py
 ```
 pip install ./Python
 ```
-then run `test1_pip.py`/`test2_pip.py` from `Python/tests`, which import the installed package rather than `Python/src` directly. This is closer to what an end user experiences, and what MDPSolver's CI runs against on every platform.
-
-## Automated cross-platform testing
-
-Every pull request automatically triggers a GitHub Actions workflow ([`.github/workflows/build-wheels.yml`](https://github.com/areenberg/MDPSolver/blob/anders_development/.github/workflows/build-wheels.yml)) that builds and tests MDPSolver on Linux, Windows, and macOS across Python 3.10–3.14 using [cibuildwheel](https://cibuildwheel.pypa.io/). You don't need access to every platform yourself to know whether a change works everywhere — check the checks on your pull request.
+then run `test1_pip.py`/`test2_pip.py` from `Python/tests`, which import the installed package rather than `Python/src` directly.
 
 # Contributing to MDPSolver
 
