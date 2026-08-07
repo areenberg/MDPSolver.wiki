@@ -17,15 +17,15 @@ MDPSolver (`mdpsolver`) is a Python package for large Markov Decision Processes 
 
 # How to install
 
-Prebuilt wheels are available for Linux, Windows, and macOS (Apple Silicon) across Python 3.10–3.14 — no compiler or extra setup required. Install directly from PyPI with:
+Prebuilt wheels are available for Linux, Windows, and macOS (Apple Silicon, 14+) across Python 3.10–3.14. Install directly from PyPI with:
 
 ```
 pip install mdpsolver
 ```
 
-### macOS
+### Notes for macOS
 
-Requires macOS 14 (Sonoma) or newer. On an older macOS, or on an Intel Mac, `pip` falls back to building from source, which requires a C++ toolchain and CMake to be installed.
+MDPSolver requires macOS 14 (Sonoma) or newer.
 
 # Requirements
 
