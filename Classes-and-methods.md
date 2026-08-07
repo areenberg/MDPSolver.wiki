@@ -17,15 +17,7 @@ mdl = mdpsolver.model()
 
 # Selecting your MDP model
 
-MDPSolver provides several ways to set up your MDP model. We currently provide the following:
-
-* A custom model where users can import any reward structure and transition probability matrix.  
-* A time-based maintenance problem (soon available).
-* A condition-based maintenance problem (soon available).
-
-## Custom MDP model
-
-Select the custom MDP model with user-specified parameters.
+Select a custom MDP model with user-specified parameters.
 
 ```python
 void mdp(discount=0.99,
@@ -48,14 +40,6 @@ void mdp(discount=0.99,
 * `list tranMatProbs`: Sparse transition probabilities **(option 2, part 1)**. A 3D-list containing the non-zero transition probabilities. Corresponds to the option `tranMatWithZeros`, but excludes all elements that are zero. The first index defines the current state, the second index defines the selected action, and the third index is a sequence-index, e.g. `p = tranMatProbs[sidx][aidx][i]`. See the example in our *Quick start guide*.
 * `list tranMatColumns`: Sparse transition probabilities **(option 2, part 2)**. A 3D-list containing the **columns** of the non-zero transition probabilities defined in the list `tranMatProbs` (see above). The first index defines the current state, the second index defines the selected action, and the third index is a sequence-index, e.g. `c = tranMatProbs[sidx][aidx][i]`. See the example in our *Quick start guide*.
 * `string tranMatFromFile`: Load the transition probabilities from a comma-separated (`,`) file, e.g. `tranMatFromFile = "transitions.csv"`. This can be useful for several reasons: (1) If you want to generate the transition probabilities in a different software, (2) if you want to store your transition probabilities, and (3) if your MDP model is large. We assume the file follows the elementwise format (see `tranMatElementwise`), and contains a header on the first line, e.g. `from_state,action,to_state,probability`.
-
-## Built-in models
-
-### Time-based maintenance
-*Soon available.*
-
-### Condition-based maintenance
-*Soon available.*
 
 # Solve
 
