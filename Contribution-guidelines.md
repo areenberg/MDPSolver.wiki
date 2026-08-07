@@ -13,7 +13,7 @@ MDPSolver's C++ module is built with CMake and exposed to Python via [pybind11](
 ```
 pip install cmake pybind11 numpy
 ```
-3. Configure and build the C++ module. `-DPYTHON_EXECUTABLE` pins the build to the Python environment you just installed `pybind11` into — without it, CMake can silently pick up a different Python on your system:
+3. Configure and build the C++ module:
 ```
 cmake -S CPP_Source_Code -B CPP_Source_Code/build \
   -DCMAKE_PREFIX_PATH=$(python3 -m pybind11 --cmakedir) \
