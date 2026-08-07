@@ -4,93 +4,45 @@ Everyone is welcome to contribute to MDPSolver! The following contains a short d
 
 MDPSolver consists of a C++-based optimization module (for deriving the policy and value vector) and a Python-based class for communicating with the optimization module. Features can be added to MDPSolver by modifying the C++ code under `CPP_Source_Code` and/or the Python code under `Python/src/mdpsolver`.
 
-## Compile and install the C++ module
+## Building and testing your changes locally
 
-Follow these steps to compile and install the optimization module:
+MDPSolver's C++ module is built with CMake and exposed to Python via [pybind11](https://pybind11.readthedocs.io/), which is installed automatically from PyPI as a build dependency (it is no longer vendored in the repository).
 
-**Linux**
-
-1. Start by creating a Python virtual environment using `conda` (note: replace `python=3.13` with the target Python version):
+1. Clone MDPSolver: `git clone https://github.com/areenberg/MDPSolver.git` and `cd MDPSolver`.
+2. Install the build prerequisites into your Python environment:
 ```
-conda create --name myenv python=3.13
-conda activate myenv
+pip install cmake pybind11 numpy
 ```
-2. Install `python3.13-config` (Ubuntu users: `sudo apt-get install python3.13-dev`).
-3. Install pybind11: `pip install pybind11`.
-4. Install NumPy: `pip install numpy`.
-5. Clone MDPSolver: `git clone https://github.com/areenberg/mdpsolver.git`.
-6. Navigate to MDPSolver: `cd mdpsolver`.
-7. Now run `sh build_and_test_linux.sh` to automatically compile, install, and test the new module.
-8. The `Python/src` directory contains the updated MDPSolver package.
-
-*Manual approach*
-   
-1. To manually compile the optimization module on Linux, navigate to `CPP_Source_Code` and run:
+3. Configure and build the C++ module. `-DPYTHON_EXECUTABLE` pins the build to the Python environment you just installed `pybind11` into — without it, CMake can silently pick up a different Python on your system:
 ```
-g++ -O3 -fopenmp -shared -std=c++11 -fPIC `python3 -m pybind11 --includes` *.cpp -o solvermodule`python3-config --extension-suffix`
+cmake -S CPP_Source_Code -B CPP_Source_Code/build \
+  -DCMAKE_PREFIX_PATH=$(python3 -m pybind11 --cmakedir) \
+  -DPYTHON_EXECUTABLE=$(which python3)
+cmake --build CPP_Source_Code/build --config Release
 ```
-2. The above will create an SO-file containing the compiled module. Check that the SO-file exists (e.g. `solvermodule.cpython-313-x86_64-linux-gnu.so`).
-3. To install the module in the MDPSolver package, copy the SO-file to `Python/src/mdpsolver` (e.g. `cp solvermodule.cpython-310-x86_64-linux-gnu.so ../Python/src/mdpsolver/`).
-4. Now navigate to the tests: `cd ../Python/tests`.
-5. Run test 1 with `python3 test1.py` and test 2 with `python3 test2.py`. 
+On Windows, use `python` instead of `python3` (and `where python` instead of `which python3`); the compiled module ends up under `CPP_Source_Code\build\Release`.
 
-*GLIBC not found*
-
-Users attempting to fix the `version 'GLIBC_2.32' not found` error will have to replace the version installed using `pip install mdpsolver` with the updated MDPSolver package located in `Python/src`.
-
-1. Start by locating the `pip` installation of MDPSolver: `pip show mdpsolver` (e.g. `/home/anders/.local/lib/python3.10/site-packages`).
-2. Overwrite the version installed by `pip` with the updated package (e.g. `cp -r Python/src/mdpsolver /home/anders/.local/lib/python3.10/site-packages`).
-
-**Windows**
-
-1. Install [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (17.9) with MSVC C++ compiler and libraries.
-2. Install [CMake](https://cmake.org/download/).
-3. Install pybind11: `pip install pybind11`.
-4. Install NumPy: `pip install numpy`.
-5. Clone MDPSolver: `git clone https://github.com/areenberg/mdpsolver.git`.
-6. Navigate to MDPSolver: `cd mdpsolver`.
-7. Now run `.\build_and_test_windows.bat` (or simply double-click the file) to automatically compile, install, and test the new module.
-8. The `Python/src` directory contains the updated MDPSolver package.
-
-*Manual approach*
-
-1. Navigate to `CPP_Source_Code` and check that `CMakeLists.txt` exists and contains the following:
+4. Copy the compiled module into the Python package so it can be imported. The exact filename depends on your platform and Python version:
 ```
-cmake_minimum_required(VERSION 3.13)
-
-project(solvermodule)
-
-add_subdirectory(pybind11)
-
-file(GLOB SOURCES "*.cpp")
-
-pybind11_add_module(solvermodule ${SOURCES})
-
-set_target_properties(solvermodule PROPERTIES CXX_STANDARD 11)
-
-#Include OpenMP
-find_package(OpenMP)
-if(OpenMP_CXX_FOUND)
-    target_compile_options(solvermodule PRIVATE "$<$<CXX_COMPILER_ID:MSVC>:/openmp:llvm>")
-    target_link_libraries(solvermodule PUBLIC OpenMP::OpenMP_CXX)
-endif()
+cp CPP_Source_Code/build/solvermodule.*.so Python/src/mdpsolver/          # Linux/macOS
+copy CPP_Source_Code\build\Release\solvermodule*.pyd Python\src\mdpsolver\   # Windows
 ```
-Note: replace `cmake_minimum_required(VERSION 3.13)` with the target Python version.
-
-2. Run the following commands from the command prompt:
+5. Run the tests, which import directly from `Python/src`:
 ```
-mkdir build
-
-cd build
-
-cmake ..
-
-cmake --build . --config Release
+cd Python/tests
+python3 test1.py
+python3 test2.py
 ```
-3. This will create a PYD-file containing the compiled module in the directory `CPP_Source_Code/build/Release`. Check that the file exists (e.g. `solvermodule.cp313-win_amd64.pyd`).
-4. To install the module in the MDPSolver package, copy the PYD-file to `Python/src/mdpsolver`.
-4. Now navigate to `Python/tests`.
-5. Run test 1 with `python test1.py` and test 2 with `python test2.py`. 
+
+*Alternative: install as a package.* Instead of steps 3–5, you can build and install MDPSolver as an actual pip package with your changes:
+```
+pip install ./Python
+```
+then run `test1_pip.py`/`test2_pip.py` from `Python/tests`, which import the installed package rather than `Python/src` directly. This is closer to what an end user experiences, and what MDPSolver's CI runs against on every platform.
+
+## Automated cross-platform testing
+
+Every pull request automatically triggers a GitHub Actions workflow ([`.github/workflows/build-wheels.yml`](https://github.com/areenberg/MDPSolver/blob/anders_development/.github/workflows/build-wheels.yml)) that builds and tests MDPSolver on Linux, Windows, and macOS across Python 3.10–3.14 using [cibuildwheel](https://cibuildwheel.pypa.io/). You don't need access to every platform yourself to know whether a change works everywhere — check the checks on your pull request.
 
 # Contributing to MDPSolver
 

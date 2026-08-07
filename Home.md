@@ -7,45 +7,30 @@ MDPSolver (`mdpsolver`) is a Python package for large Markov Decision Processes 
 # Overview
 
 * Fast solver: Our C++-based solver is substantially faster than other CPU-based MDP packages available for Python, depending on the problem size and parameters. See the *Performance tests* section in this wiki.
-* Available on PyPI.
+* Available on PyPI, with prebuilt wheels for Python 3.10–3.14.
 * Two optimality criteria: *Discounted* and *Average* reward.
 * Three optimization algorithms: *Value iteration*, *Policy iteration*, and *Modified policy iteration*.
 * Three value-update methods: *Standard*, *Gauss–Seidel*, and *Successive over-relaxation*.
 * Uses *span* norm or *supremum* norm stopping criterion depending on the selected update method.
 * Supports sparse matrices and parallel computing.
-* Operating systems: Linux and Windows.
+* Operating systems: Linux, Windows, and macOS (Apple Silicon).
 
 # How to install
 
-## Linux
-
-Install directly from PyPI with:
+Prebuilt wheels are available for Linux, Windows, and macOS (Apple Silicon) across Python 3.10–3.14 — no compiler or extra setup required. Install directly from PyPI with:
 
 ```
 pip install mdpsolver
 ```
 
-### GLIBC not found
+### macOS
 
-Some users will encounter the `version 'GLIBC_2.32' not found` error when attempting to import MDPSolver in Python. The issue can be resolved by manually compiling and replacing the SO-file for the optimization module in the MDPSolver package. Follow [these steps](https://github.com/areenberg/MDPSolver/wiki/Contribution-guidelines#compile-and-install-the-c-module) to compile, install, and test the module.
-
-## Windows
-
-Requires [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) (17.9) with MSVC C++ compiler and libraries installed (see below).
-
-<img src="https://github.com/areenberg/MDPSolver/blob/anders_development/Images/visualstudioinstaller.png" alt="Logo" width="300">
-
-After installing Visual Studio (incl. MSVC C++ compiler and libraries), install directly from PyPI with:
-
-```
-pip install mdpsolver
-```
+Requires macOS 14 (Sonoma) or newer. On an older macOS, or on an Intel Mac, `pip` falls back to building from source, which requires a C++ toolchain and CMake to be installed.
 
 # Requirements
 
-* Operating system: Windows or Linux.
-* Windows users must install Visual Studio 2022 incl. the MSVC C++ compiler (see the installation instructions above).
-* Linux users must ensure that GLIBC 2.38 or newer is installed (check your version with `ldd --version`).
+* Operating system: Linux, Windows, or macOS (Apple Silicon, macOS 14+).
+* Python 3.10 or newer.
 
 # How to cite
 
