@@ -23,10 +23,6 @@ Prebuilt wheels are available for Linux, Windows, and macOS (Apple Silicon, 14+)
 pip install mdpsolver
 ```
 
-### Notes for macOS
-
-MDPSolver requires macOS 14 (Sonoma) or newer.
-
 # Requirements
 
 * Operating system: Linux, Windows, or macOS (Apple Silicon, macOS 14+).
