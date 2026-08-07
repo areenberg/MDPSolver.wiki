@@ -6,7 +6,7 @@ MDPSolver (`mdpsolver`) is a Python package for large Markov Decision Processes 
 
 # Overview
 
-* Fast solver: Our C++-based solver is substantially faster than other MDP packages available for Python, depending on the problem size and parameters. See the *Performance tests* section in this wiki.
+* Fast solver: Our C++-based solver is substantially faster than other CPU-based MDP packages available for Python, depending on the problem size and parameters. See the *Performance tests* section in this wiki.
 * Available on PyPI.
 * Two optimality criteria: *Discounted* and *Average* reward.
 * Three optimization algorithms: *Value iteration*, *Policy iteration*, and *Modified policy iteration*.
