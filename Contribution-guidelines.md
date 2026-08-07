@@ -6,7 +6,7 @@ MDPSolver consists of a C++-based optimization module (for deriving the policy a
 
 ## Building and testing your changes locally
 
-MDPSolver's C++ module is built with CMake and exposed to Python via [pybind11](https://pybind11.readthedocs.io/), which is installed automatically from PyPI as a build dependency (it is no longer vendored in the repository).
+MDPSolver's C++ module is built with CMake and exposed to Python via [pybind11](https://pybind11.readthedocs.io/), which is installed automatically from PyPI as a build dependency.
 
 1. Clone MDPSolver: `git clone https://github.com/areenberg/MDPSolver.git` and `cd MDPSolver`.
 2. Install the build prerequisites into your Python environment:
