@@ -22,23 +22,25 @@ cmake --build CPP_Source_Code/build --config Release
 ```
 On Windows, use `python` instead of `python3` (and `where python` instead of `which python3`); the compiled module ends up under `CPP_Source_Code\build\Release`.
 
-4. Copy the compiled module into the Python package so it can be imported. The exact filename depends on your platform and Python version:
-```
-cp CPP_Source_Code/build/solvermodule.*.so Python/src/mdpsolver/          # Linux/macOS
-copy CPP_Source_Code\build\Release\solvermodule*.pyd Python\src\mdpsolver\   # Windows
-```
-5. Run the tests, which import directly from `Python/src`:
-```
-cd Python/tests
-python3 test1.py
-python3 test2.py
-```
+On macOS, Apple's compiler does not include OpenMP. Install it with `brew install libomp`, and add it to the prefix path in the `cmake -S` command: `-DCMAKE_PREFIX_PATH="$(python3 -m pybind11 --cmakedir);$(brew --prefix)/opt/libomp"`.
 
-*Alternative: install as a package.* Instead of steps 3–5, you can build and install MDPSolver as an actual pip package with your changes:
+4. Run the tests from the repository root (on Windows with `python` and `\`):
+```
+python3 Python/tests/test_imports.py
+python3 Python/tests/test_vi.py
+python3 Python/tests/test_pi.py
+python3 Python/tests/test_mpi.py
+python3 Python/tests/test_random.py
+python3 Python/tests/test_large.py
+python3 Python/tests/test_reuse.py
+```
+The tests run the Python code in `Python/src` and find the compiled module themselves, so it does not need to be copied anywhere. They look in `Python/src/mdpsolver`, then in `CPP_Source_Code/build` (`CPP_Source_Code\build\Release` on Windows) unless the module there is older than the C++ sources, and last in an installed `mdpsolver`. A test that passes prints `test_x: All tests passed.`, followed by where the compiled module came from if it was not `Python/src`. A test that fails stops with `Validation test failed at case n:` and a description of what went wrong.
+
+*Alternative: install as a package.* Instead of steps 3–4, you can build and install MDPSolver as an actual pip package with your changes:
 ```
 pip install ./Python
 ```
-then run `test1_pip.py`/`test2_pip.py` from `Python/tests`, which import the installed package rather than `Python/src` directly.
+Then copy the folder `Python/tests` to a location outside the repository and run the tests there. Away from `Python/src`, the tests import the installed package as a whole, which is how the build workflow tests every wheel.
 
 # Contributing to MDPSolver
 

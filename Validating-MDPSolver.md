@@ -6,7 +6,16 @@ Start by ensuring that MDPSolver has been correctly downloaded and installed (se
 
 Now follow these steps to ensure that MDPSolver correctly computes the policy and value vector for a given MDP problem:
 1. Install NumPy with `pip install numpy`.
-2. Clone the MDPSolver [repository](https://github.com/areenberg/MDPSolver) (`git clone https://github.com/areenberg/mdpsolver.git`).
-3. Navigate to `Python/tests`.
-4. To validate the `pip` installation of MDPSolver, run `python test1_pip.py` and `python test2_pip.py`.
-5. If MDPSolver runs correctly, you will see the messages `Test 1 succesfully reproduced output!` and `Test 2 succesfully reproduced output!`. If MDPSolver *does not* run correctly, the program will abort followed by an indication of the model that failed to reproduce the results (e.g. `Model 2a failed!`).
+2. Clone the MDPSolver [repository](https://github.com/areenberg/MDPSolver) at the version you have installed, which `pip show mdpsolver` reports, e.g. for version 0.10.3: `git clone --branch v0.10.3 https://github.com/areenberg/MDPSolver.git`. The tests of a newer version may use features that your version does not have.
+3. Copy the folder `MDPSolver/Python/tests` to a location outside the repository. This makes the tests use your installed MDPSolver rather than the source code in the repository.
+4. In the copied folder, run each of the tests: `python test_imports.py`, `python test_vi.py`, `python test_pi.py`, `python test_mpi.py`, `python test_random.py`, `python test_large.py`, and `python test_reuse.py`. (Versions before 0.10.3 have the tests `test1_pip.py` and `test2_pip.py` instead.)
+5. If MDPSolver runs correctly, each test prints a message such as `test_vi: All tests passed. (Python/src was not found next to the test, so the installed mdpsolver was tested as a whole.)`. If MDPSolver *does not* run correctly, the test aborts with `Validation test failed at case n:` and a description of what failed.
+
+# What the tests check
+
+The tests compare the results of MDPSolver with exact solutions, computed independently of MDPSolver:
+* `test_imports.py`: Every way of giving the rewards and the transition probabilities to `mdp()` (lists and files) gives the same model.
+* `test_vi.py`, `test_pi.py`, and `test_mpi.py`: Value iteration, policy iteration, and modified policy iteration find the optimal policy and values of problems with known solutions, under every update method and both optimality criteria, and reject invalid settings.
+* `test_random.py`: The three algorithms find the exact solution of 30 random problems.
+* `test_large.py`: Every algorithm and update method solves a large queueing problem (202 states).
+* `test_reuse.py`: Calling `mdp()` twice on a model object gives an error, and solving a model again starts from the previous solution.

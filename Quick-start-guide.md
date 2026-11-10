@@ -49,7 +49,7 @@ print(mdl.getPolicy())
 
 # Sparse transition matrix
 
-`mdpsolver` has three alternative formats for large and sparse transition probability matrices.
+`mdpsolver` has three alternative formats for large and sparse transition probability matrices. A model object holds one model, so each example below creates its own.
 
 Recall the complete matrix from the example above:
 
@@ -79,6 +79,7 @@ tranMatElementwise = [[0,0,0,0.9],
                       [2,1,0,0.5],
                       [2,1,1,0.5]]
 
+mdl = mdpsolver.model()
 mdl.mdp(discount=0.8,
         rewards=rewards,
         tranMatElementwise=tranMatElementwise)
@@ -95,6 +96,7 @@ tranMatColumns = [[[0,1],[0,1]],
                 [[0,1,2],[0,1,2]],
                 [[0,1,2],[0,1]]]
 
+mdl = mdpsolver.model()
 mdl.mdp(discount=0.8,
         rewards=rewards,
         tranMatProbs=tranMatProbs,
@@ -124,6 +126,7 @@ stateFrom,action,stateTo,probability
 ```
 
 ```python
+mdl = mdpsolver.model()
 mdl.mdp(discount=0.8,
         rewards=rewards,
         tranMatFromFile="transitions.csv")

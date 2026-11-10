@@ -15,6 +15,8 @@ Use `model()` to create a model object. This object is used for defining your MD
 mdl = mdpsolver.model()
 ```
 
+A model object holds one MDP model. Create a new model object for each model you want to solve.
+
 # Selecting your MDP model
 
 Select a custom MDP model with user-specified parameters.
@@ -41,6 +43,8 @@ void mdp(discount=0.99,
 * `list tranMatColumns`: Sparse transition probabilities **(option 2, part 2)**. A 3D-list containing the **columns** of the non-zero transition probabilities defined in the list `tranMatProbs` (see above). The first index defines the current state, the second index defines the selected action, and the third index is a sequence-index, e.g. `c = tranMatProbs[sidx][aidx][i]`. See the example in our *Quick start guide*.
 * `string tranMatFromFile`: Load the transition probabilities from a comma-separated (`,`) file, e.g. `tranMatFromFile = "transitions.csv"`. This can be useful for several reasons: (1) If you want to generate the transition probabilities in a different software, (2) if you want to store your transition probabilities, and (3) if your MDP model is large. We assume the file follows the elementwise format (see `tranMatElementwise`), and contains a header on the first line, e.g. `from_state,action,to_state,probability`.
 
+`mdp()` can only be called once per model object. A second call stops with an error. Create a new model object (`mdl = mdpsolver.model()`) to define another model.
+
 # Solve
 
 Derive an $\epsilon$-optimal policy for the selected MDP model.
@@ -62,16 +66,18 @@ void solve(algorithm="mpi",
 
 * `string algorithm`: The optimization algorithm. Choose between `"mpi"` (modified policy iteration), `"pi"` (policy iteration), and `"vi"` (value iteration).
 * `float tolerance`: The tolerance (often denoted $\epsilon$) employed in the optimization of the policy. Must be chosen such that $0 < \epsilon < 1$.
-* `string update`: The value-update method. Choose between `"standard"`, `"gs"` (Gauss-Seidel), and `"sor"` (successive over-relaxation). Choosing `"standard"` employs the span norm optimality criterion, whereas `"gs"` and `"sor"` employ the supremum norm optimality criterion. 
-* `string criterion`: The optimality criterion. Choose between `"discounted"` and `"average"` reward. 
-* `int parIterLim`: The partial evaluation limit employed in the *modified policy iteration* algorithm.
+* `string update`: The value-update method. Choose between `"standard"`, `"gs"` (Gauss-Seidel), and `"sor"` (successive over-relaxation). Choosing `"standard"` employs the span norm optimality criterion, whereas `"gs"` and `"sor"` employ the supremum norm optimality criterion. Only `"standard"` is available with the average reward criterion.
+* `string criterion`: The optimality criterion. Choose between `"discounted"` and `"average"` reward. The average reward criterion is only available with `"standard"` updates.
+* `int parIterLim`: The partial evaluation limit employed in the *modified policy iteration* algorithm. Must be a positive integer.
 * `float SORrelaxation`: The relaxation parameter (often denoted $\omega$) employed in the *successive over-relaxation* value-update method. Should be chosen such that $0 < \omega < 2$.
-* `list initPolicy`: A 1D-list defining the initial policy. Each element contains the action index (`int`) of the state, i.e. `aidx = initPolicy[sidx]`. This option can be used for "warm starting" the optimization procedure.
-* `list initValueVector`: A 1D-list defining the initial value vector. Each element contains the value (`float`) of the state, i.e. `val = initValueVector[sidx]`. This option can be used for "warm starting" the optimization procedure.
+* `list initPolicy`: A 1D-list defining the initial policy, with one element per state. Each element contains the action index (`int`) of the state, i.e. `aidx = initPolicy[sidx]`, and must be a valid action of that state. This option can be used for "warm starting" the optimization procedure. Value iteration does not use the initial policy.
+* `list initValueVector`: A 1D-list defining the initial value vector, with one element per state. Each element contains the value (`float`) of the state, i.e. `val = initValueVector[sidx]`. This option can be used for "warm starting" the optimization procedure.
 * `bool verbose`: Turn on/off verbose. 
 * `bool postProcessing`: Turn on/off a post processing of the value vector. If the span norm was employed, then to obtain correct estimates of the values, a post processing of the value vector is required. This process does not affect the policy and can, therefore, be turned off if the user is only interested in the resulting policy.
 * `bool makeFinalCheck`: Turn on/off a final check of the value vector feasibility. This process is only used if the discounted reward criterion has been selected.
-* `bool parallel`: Turn on/off parallel computing. This option is only available for the custom MDP model with `"standard"` updates.
+* `bool parallel`: Turn on/off parallel computing. This option is only available for the custom MDP model with `"standard"` updates. With `"gs"` and `"sor"` updates, the solver always runs serially.
+
+`solve()` can be called several times on the same model object, e.g. with another algorithm or tolerance. Every run after the first starts from the policy and the value vector of the previous run (a warm start), unless `initPolicy` or `initValueVector` replace them. Whenever a run starts from the previous one, `solve()` prints a note that the model has been solved before. Create a new model object to start from scratch.
 
 # Output
 
@@ -112,12 +118,18 @@ Save the optimized policy or value vector in a comma-separated file.
 void saveToFile(fileName="result.csv",type="policy")
 ```
 * `string fileName`: The name of the file.
-* `string type`: Use `"policy"` or `"p"` to save the policy and `"value"` or `"v"` to save the value vector.
+* `string type`: Use `"policy"` to save the policy and `"value"` to save the value vector.
 
 Return the runtime in milliseconds.
 ```python
 float getRuntime()
 ```
+
+Return the number of iterations of the last solve.
+```python
+int getIterations()
+```
+An iteration is one policy improvement step. With value iteration, every value update is an iteration. With policy iteration and modified policy iteration, the value updates of the policy evaluation are not counted. Value iteration and modified policy iteration stop after 1,000,000 iterations, so if `getIterations()` returns 1,000,000, the solver stopped before reaching the tolerance.
 
 
 
