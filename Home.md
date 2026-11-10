@@ -7,17 +7,16 @@ MDPSolver (`mdpsolver`) is a Python package for large Markov Decision Processes 
 # Overview
 
 * Fast solver: Our C++-based solver is substantially faster than other CPU-based MDP packages available for Python, depending on the problem size and parameters. See the *Performance tests* section in this wiki.
-* Available on PyPI, with prebuilt wheels for Python 3.10–3.14.
+* Available on PyPI (for Python 3.10–3.14).
 * Two optimality criteria: *Discounted* and *Average* reward.
 * Three optimization algorithms: *Value iteration*, *Policy iteration*, and *Modified policy iteration*.
 * Three value-update methods: *Standard*, *Gauss–Seidel*, and *Successive over-relaxation*.
 * Uses *span* norm or *supremum* norm stopping criterion depending on the selected update method.
 * Supports sparse matrices and parallel computing.
-* Operating systems: Linux, Windows, and macOS (Apple Silicon).
 
 # How to install
 
-Prebuilt wheels are available for Linux, Windows, and macOS (Apple Silicon) across Python 3.10–3.14. Install directly from PyPI with:
+Install directly from PyPI with:
 
 ```
 pip install mdpsolver
@@ -25,7 +24,7 @@ pip install mdpsolver
 
 # Requirements
 
-* Operating system: Linux, Windows, or macOS (Apple Silicon).
+* Operating system: Linux, Windows, or macOS.
 * Python 3.10 or newer.
 
 # How to cite
