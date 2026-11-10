@@ -77,7 +77,7 @@ void solve(algorithm="mpi",
 * `bool makeFinalCheck`: Turn on/off a final check of the value vector feasibility. This process is only used if the discounted reward criterion has been selected.
 * `bool parallel`: Turn on/off parallel computing. This option is only available for the custom MDP model with `"standard"` updates. With `"gs"` and `"sor"` updates, the solver always runs serially.
 
-`solve()` can be called several times on the same model object, e.g. with another algorithm or tolerance. Every run after the first starts from the policy and the value vector of the previous run (a warm start), unless `initPolicy` or `initValueVector` replace them. Whenever a run starts from the previous one, `solve()` prints a note that the model has been solved before. Create a new model object to start from scratch.
+`solve()` can be called several times on the same model object, e.g. with another algorithm or tolerance. Every run after the first starts from the policy and the value vector of the previous run (a warm start), unless `initPolicy` or `initValueVector` replace them. Whenever a run starts from the previous one, `solve()` prints a note that the model has been solved before. Create a new model object to start from the initial values.
 
 # Output
 
@@ -125,11 +125,9 @@ Return the runtime in milliseconds.
 float getRuntime()
 ```
 
-Return the number of iterations of the last solve.
+Return the number of iterations (i.e. policy improvement steps).
 ```python
 int getIterations()
 ```
-An iteration is one policy improvement step. With value iteration, every value update is an iteration. With policy iteration and modified policy iteration, the value updates of the policy evaluation are not counted. Value iteration and modified policy iteration stop after 1,000,000 iterations, so if `getIterations()` returns 1,000,000, the solver stopped before reaching the tolerance.
-
 
 
