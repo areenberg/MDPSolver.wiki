@@ -37,7 +37,7 @@ void mdp(discount=0.99,
         tranMatFromFile="transitions.csv")
 ```
 
-* `float discount`: The discount (often denoted $\lambda$). Must be chosen such that $0 < \lambda < 1$. Note: Only applicable to the discounted reward optimality criterion (see the `solve` method below). 
+* `float discount`: The discount (often denoted $\lambda$). Must be chosen such that $0 < \lambda < 1$. Note that it only applies to the discounted reward optimality criterion (see the `solve` method below). 
 * `list rewards`: A 2D-list containing the reward (`float`) of a particular action in a particular state. The first index (rows) define the state, and the second index (columns) defines the action, e.g. `r = rewards[sidx][aidx]`. Note that states *do not* need to contain the same number of actions.
 * `list rewardsElementwise`: Alternative reward format. A 2D-list where each row corresponds to a combination of a state and an action. The 2D-list always contains three columns. Column 1: State indices (`int`), Column 2: Action indices (`int`), Column 3: Rewards (`float`). For instance, `r = rewardsElementwise[i][2]`, where if all states contain the same number of actions `i = sidx*nActions + aidx`.
 * `string rewardsFromFile`: Load the rewards from a comma-separated (`,`) file, e.g. `rewardsFromFile = "rewards.csv"`. This can be useful for several reasons: (1) If you want to generate the reward structure in a different software, (2) if you want to store your reward structure for later use, and (3) if your MDP model is large. We assume the file follows the elementwise format, described above, and contains a header on the first line, e.g. `state,action,reward`.
@@ -49,7 +49,7 @@ void mdp(discount=0.99,
 
 Give the rewards in one format and the transition probabilities in one format. Two formats for the same input, or `tranMatProbs` without `tranMatColumns`, stop with an error. If no list is given for the rewards, they are read from the file `rewardsFromFile` (by default `rewards.csv` in the working directory), and likewise the transition probabilities from `tranMatFromFile` (by default `transitions.csv`). If such a file cannot be opened, `mdp()` stops with an error.
 
-`mdp()` does not check the model, since that would cost time on every model. It only stops with an error on input that would crash it: a negative index, or a row with too few entries or an entry that cannot be read (blank lines in files are skipped). To check a model, use `checkModel()` (below).
+`mdp()` does not check the model, since that would cost time on every model. It only stops with an error on input that would crash it: A negative index, or a row with too few entries or an entry that cannot be read (blank lines in files are skipped). To check a model, use `checkModel()` (below).
 
 `mdp()` can only be called once per model object. A second call stops with an error. Create a new model object (`mdl = mdpsolver.model()`) to define another model.
 
@@ -101,7 +101,7 @@ void solve(algorithm="mpi",
 
 Call `mdp()` before `solve()`. Otherwise, `solve()` stops with an error.
 
-If a run does not converge, `solve()` issues a `mdpsolver.ConvergenceWarning` that says why: it stopped at the limit of 1,000,000 iterations, the values became infinite, or the final check (`makeFinalCheck`) found values outside the possible range. The results can still be read.
+If a run does not converge, `solve()` issues a `mdpsolver.ConvergenceWarning` that says why: It stopped at the limit of 1,000,000 iterations, the values became infinite, or the final check (`makeFinalCheck`) found values outside the possible range. The results can still be read.
 
 `solve()` can be called several times on the same model object, e.g. with another algorithm or tolerance. Every run after the first starts from the policy and the value vector of the previous run (a warm start), unless `initPolicy` or `initValueVector` replace them. Whenever a run starts from the previous one, `solve()` prints a note that the model has been solved before. Create a new model object to start from the initial values.
 

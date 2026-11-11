@@ -51,7 +51,7 @@ print(mdl.getPolicy())
 
 `mdpsolver` has three alternative formats for large and sparse transition probability matrices. A model object holds one model, so each example below creates its own.
 
-Recall the complete matrix from the example above:
+Recall the complete matrix from the example above.
 
 ```python
 tranMatWithZeros = [[[0.9,0.1,0.0],[0.1,0.9,0.0]],
@@ -59,7 +59,7 @@ tranMatWithZeros = [[[0.9,0.1,0.0],[0.1,0.9,0.0]],
                     [[0.2,0.2,0.6],[0.5,0.5,0.0]]]
 ```
 
-**(1) Elementwise representation:**
+**(1) Elementwise representation**
 
 ```python
 #[from_state,action,to_state,probability]
@@ -85,7 +85,7 @@ mdl.mdp(discount=0.8,
         tranMatElementwise=tranMatElementwise)
 ```
 
-**(2) Probabilities and column indices in separate lists:**
+**(2) Probabilities and column indices in separate lists**
 
 ```python
 tranMatProbs = [[[0.9,0.1],[0.1,0.9]],
@@ -103,7 +103,7 @@ mdl.mdp(discount=0.8,
         tranMatColumns=tranMatColumns)
 ```
 
-**(3) Load the elementwise representation from a file:**
+**(3) Load the elementwise representation from a file**
 
 **transitions.csv**
 ```

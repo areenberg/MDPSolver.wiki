@@ -16,13 +16,13 @@ MDPSolver (`mdpsolver`) is a Python package for large Markov Decision Processes 
 
 # How to install
 
-Install directly from PyPI with:
+Install directly from PyPI.
 
 ```
 pip install mdpsolver
 ```
 
-PyPI has ready-built packages for Linux (x86_64), Windows (64-bit) and macOS 15 or newer on Apple Silicon. Elsewhere, e.g. on Intel Macs or Linux on ARM, pip builds MDPSolver from source, which needs a C++ compiler. On macOS, parallel computing needs OpenMP, which Apple's compiler lacks: install it with `brew install libomp`, and point the build at it with `CMAKE_PREFIX_PATH="$(brew --prefix libomp)" pip install mdpsolver`. Without it, MDPSolver runs serially.
+PyPI has ready-built packages for Linux (x86_64), Windows (64-bit) and macOS 15 or newer on Apple Silicon. Elsewhere, e.g. on Intel Macs or Linux on ARM, pip builds MDPSolver from source, which needs a C++ compiler. On macOS, parallel computing needs OpenMP, which Apple's compiler lacks. Install it with `brew install libomp`, and point the build at it with `CMAKE_PREFIX_PATH="$(brew --prefix libomp)" pip install mdpsolver`. Without it, MDPSolver runs serially.
 
 # Requirements
 

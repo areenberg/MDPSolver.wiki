@@ -6,9 +6,9 @@ Start by ensuring that MDPSolver has been correctly downloaded and installed (se
 
 Now follow these steps to ensure that MDPSolver correctly computes the policy and value vector for a given MDP problem:
 1. Install NumPy with `pip install numpy`.
-2. Clone the MDPSolver [repository](https://github.com/areenberg/MDPSolver) at the version you have installed, which `pip show mdpsolver` reports, e.g. for version 0.11.0: `git clone --branch v0.11.0 https://github.com/areenberg/MDPSolver.git`. The tests of a newer version may use features that your version does not have.
+2. Clone the MDPSolver [repository](https://github.com/areenberg/MDPSolver) at the version you have installed, which `pip show mdpsolver` reports, e.g. for version 0.11.0 with `git clone --branch v0.11.0 https://github.com/areenberg/MDPSolver.git`. The tests of a newer version may use features that your version does not have.
 3. Copy the folder `MDPSolver/Python/tests` to a location outside the repository. This makes the tests use your installed MDPSolver rather than the source code in the repository.
-4. In the copied folder, run each of the tests: `python test_imports.py`, `python test_vi.py`, `python test_pi.py`, `python test_mpi.py`, `python test_random.py`, `python test_large.py`, `python test_reuse.py`, `python test_order.py`, `python test_output.py`, and `python test_checkmodel.py`. (Versions before 0.10.3 have the tests `test1_pip.py` and `test2_pip.py` instead.)
+4. In the copied folder, run the tests `python test_imports.py`, `python test_vi.py`, `python test_pi.py`, `python test_mpi.py`, `python test_random.py`, `python test_large.py`, `python test_reuse.py`, `python test_order.py`, `python test_output.py`, and `python test_checkmodel.py`. (Versions before 0.10.3 have the tests `test1_pip.py` and `test2_pip.py` instead.)
 5. If MDPSolver runs correctly, each test prints a message such as `test_vi: All tests passed. (Python/src was not found next to the test, so the installed mdpsolver was tested as a whole.)`. If MDPSolver *does not* run correctly, the test aborts with `Validation test failed at case n:` and a description of what failed.
 
 # What the tests check
@@ -21,4 +21,4 @@ The tests compare the results of MDPSolver with exact solutions, computed indepe
 * `test_reuse.py`: Calling `mdp()` twice on a model object gives an error, and solving a model again starts from the previous solution.
 * `test_order.py`: Calling the methods in the wrong order, e.g. `getPolicy()` before `solve()` or `solve()` before `mdp()`, gives an error.
 * `test_output.py`: The output methods and files agree with the solution, and a run that does not converge gives a warning.
-* `test_checkmodel.py`: `checkModel()` finds each kind of error in a model, and finds none in a correct one.
+* `test_checkmodel.py`: The `checkModel()` method finds each kind of error in a model, and finds none in a correct one.
