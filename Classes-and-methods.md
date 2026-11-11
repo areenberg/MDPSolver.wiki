@@ -7,6 +7,10 @@ MDPSolver runs on Python but contains a solver developed in C++. This makes the 
 3. Derive an $\epsilon$-optimal policy.
 4. Get the results.
 
+Call the methods in this order. A method called too early, e.g. `getPolicy()` before `solve()`, stops with an error.
+
+Errors are Python exceptions: `ValueError` for an invalid argument or input, `TypeError` for an entry of the wrong type, `RuntimeError` for a method called too early, `IndexError` for a state outside the model, and e.g. `FileNotFoundError` for a file that cannot be opened.
+
 # Model class
 
 Use `model()` to create a model object. This object is used for defining your MDP model and deriving its policy.
@@ -43,7 +47,25 @@ void mdp(discount=0.99,
 * `list tranMatColumns`: Sparse transition probabilities **(option 2, part 2)**. A 3D-list containing the **columns** of the non-zero transition probabilities defined in the list `tranMatProbs` (see above). The first index defines the current state, the second index defines the selected action, and the third index is a sequence-index, e.g. `c = tranMatProbs[sidx][aidx][i]`. See the example in our *Quick start guide*.
 * `string tranMatFromFile`: Load the transition probabilities from a comma-separated (`,`) file, e.g. `tranMatFromFile = "transitions.csv"`. This can be useful for several reasons: (1) If you want to generate the transition probabilities in a different software, (2) if you want to store your transition probabilities, and (3) if your MDP model is large. We assume the file follows the elementwise format (see `tranMatElementwise`), and contains a header on the first line, e.g. `from_state,action,to_state,probability`.
 
+Give the rewards in one format and the transition probabilities in one format. Two formats for the same input, or `tranMatProbs` without `tranMatColumns`, stop with an error. If no list is given for the rewards, they are read from the file `rewardsFromFile` (by default `rewards.csv` in the working directory), and likewise the transition probabilities from `tranMatFromFile` (by default `transitions.csv`). If such a file cannot be opened, `mdp()` stops with an error.
+
+`mdp()` does not check the model, since that would cost time on every model. It only stops with an error on input that would crash it: a negative index, or a row with too few entries or an entry that cannot be read (blank lines in files are skipped). To check a model, use `checkModel()` (below).
+
 `mdp()` can only be called once per model object. A second call stops with an error. Create a new model object (`mdl = mdpsolver.model()`) to define another model.
+
+# Checking the model
+
+Check the model for errors.
+
+```python
+list checkModel(tolerance=1e-9)
+```
+
+* `float tolerance`: How far the transition probabilities of a state-action pair may sum from 1.
+
+`checkModel()` returns one message per kind of problem found, with a count and the first examples, or an empty list if it finds none. It finds rewards and transition probabilities that cover different numbers of states or actions, states without actions, state-action pairs without transition probabilities, `tranMatProbs` and `tranMatColumns` of different shapes, next states outside the model, probabilities outside $[0,1]$ or that do not sum to 1, and rewards that are missing or not finite. A malformed model can crash `solve()` or give wrong results.
+
+`checkModel()` is never called by `mdp()` or `solve()`. Call it after `mdp()` if you suspect that the model is malformed, e.g. `print(mdl.checkModel())`.
 
 # Solve
 
@@ -77,57 +99,99 @@ void solve(algorithm="mpi",
 * `bool makeFinalCheck`: Turn on/off a final check of the value vector feasibility. This process is only used if the discounted reward criterion has been selected.
 * `bool parallel`: Turn on/off parallel computing. This option is only available for the custom MDP model with `"standard"` updates. With `"gs"` and `"sor"` updates, the solver always runs serially.
 
+Call `mdp()` before `solve()`. Otherwise, `solve()` stops with an error.
+
+If a run does not converge, `solve()` issues a `mdpsolver.ConvergenceWarning` that says why: it stopped at the limit of 1,000,000 iterations, the values became infinite, or the final check (`makeFinalCheck`) found values outside the possible range. The results can still be read.
+
 `solve()` can be called several times on the same model object, e.g. with another algorithm or tolerance. Every run after the first starts from the policy and the value vector of the previous run (a warm start), unless `initPolicy` or `initValueVector` replace them. Whenever a run starts from the previous one, `solve()` prints a note that the model has been solved before. Create a new model object to start from the initial values.
 
 # Output
 
+The output methods below can be used once `solve()` has run. Before that, they stop with an error.
+
+### `getAction()`
+
 Return an action from the optimized policy.
+
 ```python
 int getAction(stateIndex=0)
 ```
-* `int stateIndex`: State index of the requested action.
 
-Return a value from the optimized policy.
+* `int stateIndex`: State index of the requested action. A state outside the model stops with an error.
+
+### `getValue()`
+
+Return a value from the optimized value vector.
+
 ```python
 float getValue(stateIndex=0)
-```    
-* `int stateIndex`: State index of the requested value.
+```
+
+* `int stateIndex`: State index of the requested value. A state outside the model stops with an error.
+
+### `getPolicy()`
 
 Return the entire optimized policy.
+
 ```python
 list getPolicy()
 ```
 
+### `getValueVector()`
+
 Return the entire value vector.
+
 ```python
 list getValueVector()
 ```
 
+### `printPolicy()`
+
 Print the entire policy in the terminal.
+
 ```python
 void printPolicy()
-```    
+```
+
+### `printValueVector()`
 
 Print the entire value vector in the terminal.
+
 ```python
 void printValueVector()
 ```
 
+### `saveToFile()`
+
 Save the optimized policy or value vector in a comma-separated file.
+
 ```python
 void saveToFile(fileName="result.csv",type="policy")
 ```
+
 * `string fileName`: The name of the file.
 * `string type`: Use `"policy"` to save the policy and `"value"` to save the value vector.
 
+### `getRuntime()`
+
 Return the runtime in milliseconds.
+
 ```python
 float getRuntime()
 ```
 
+### `getIterations()`
+
 Return the number of iterations (i.e. policy improvement steps).
+
 ```python
 int getIterations()
 ```
 
+### `hasConverged()`
 
+Return whether the last run of `solve()` converged.
+
+```python
+bool hasConverged()
+```
