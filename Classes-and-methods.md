@@ -7,9 +7,7 @@ MDPSolver runs on Python but contains a solver developed in C++. This makes the 
 3. Derive an $\epsilon$-optimal policy.
 4. Get the results.
 
-Call the methods in this order. A method called too early, e.g. `getPolicy()` before `solve()`, stops with an error.
-
-Errors are Python exceptions: `ValueError` for an invalid argument or input, `TypeError` for an entry of the wrong type, `RuntimeError` for a method called too early, `IndexError` for a state outside the model, and e.g. `FileNotFoundError` for a file that cannot be opened.
+Call the methods in this order; otherwise MDPSolver stops with an error.
 
 # Model class
 
