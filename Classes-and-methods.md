@@ -2,10 +2,10 @@ MDPSolver runs on Python but contains a solver developed in C++. This makes the 
 
 **The MDPSolver workflow:**
 
-1. Create a model object.
-2. Select your MDP model.
-3. Derive an $\epsilon$-optimal policy.
-4. Get the results.
+1. Create a model object (`model()`).
+2. Select your MDP model (`mdp()`).
+3. Derive an $\epsilon$-optimal policy (`solve()`).
+4. Get the results (see methods below).
 
 Call the methods in this order; otherwise MDPSolver stops with an error.
 
