@@ -63,7 +63,7 @@ list checkModel(tolerance=1e-9)
 
 `checkModel()` returns one message per kind of problem found, with a count and the first examples, or an empty list if it finds none. It finds rewards and transition probabilities that cover different numbers of states or actions, states without actions, state-action pairs without transition probabilities, `tranMatProbs` and `tranMatColumns` of different shapes, next states outside the model, probabilities outside $[0,1]$ or that do not sum to 1, and rewards that are missing or not finite. A malformed model can crash `solve()` or give wrong results.
 
-`checkModel()` is never called by `mdp()` or `solve()`. Call it after `mdp()` if you suspect that the model is malformed, e.g. `print(mdl.checkModel())`.
+`checkModel()` is never called by `mdp()` or `solve()`. Call it after `mdp()` if you suspect that the model is incorrect, e.g. `print(mdl.checkModel())`.
 
 # Solve
 
