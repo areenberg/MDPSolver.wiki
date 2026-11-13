@@ -1,5 +1,8 @@
 <h1 align="center">
-<img src="https://github.com/areenberg/MDPSolver/blob/master/Images/MDPSolver_logo_3_long.png" width="800">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/areenberg/MDPSolver/master/Images/MDPSolver_logo_4_long_dark.png">
+  <img src="https://raw.githubusercontent.com/areenberg/MDPSolver/master/Images/MDPSolver_logo_4_long.png" alt="Logo" width="800">
+</picture>
 </h1><br>
 
 MDPSolver (`mdpsolver`) is a Python package for large Markov Decision Processes (MDPs) with infinite horizons. This wiki includes details about the documentation of MDPSolver and other information, such as performance tests.       

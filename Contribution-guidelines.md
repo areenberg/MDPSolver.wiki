@@ -36,6 +36,8 @@ python3 Python/tests/test_reuse.py
 python3 Python/tests/test_order.py
 python3 Python/tests/test_output.py
 python3 Python/tests/test_checkmodel.py
+python3 Python/tests/test_arrays.py
+python3 Python/tests/test_threads.py
 ```
 The tests run the Python code in `Python/src` and find the compiled module themselves, so it does not need to be copied anywhere. They look in `Python/src/mdpsolver`, then in `CPP_Source_Code/build` (`CPP_Source_Code\build\Release` on Windows) unless the module there is older than the C++ sources, and last in an installed `mdpsolver`. A test that passes prints `test_x: All tests passed.`, followed by where the compiled module came from if it was not `Python/src`. A test that fails stops with `Validation test failed at case n:` and a description of what went wrong.
 
