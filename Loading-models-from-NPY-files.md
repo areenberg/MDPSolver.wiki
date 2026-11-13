@@ -121,5 +121,5 @@ print(mdl.getPolicy()[:10])
 * The arrays may hold float64 numbers (NumPy's default for numbers with decimals), float32, int64 or int32. Transition probabilities in a float32 file are kept as float32 (see *Classes and methods*).
 * The rewards and the transition probabilities may come in different formats, e.g. the rewards as an array and the transition probabilities from an `.npy` file.
 * Other software can write `.npy` files too, e.g. R (RcppCNPy), Julia (NPZ.jl), MATLAB (npy-matlab) and C++ (cnpy).
-* `mdp()` stops with an error if a file is not an `.npy` file of a 2D array with enough columns (three for the rewards, four for the transition probabilities; further columns are ignored), or if a row holds a negative index or an index that is not a whole number. Archives of several arrays (`.npz`, from `np.savez`) are not read: save each array to an `.npy` file of its own.
+* `mdp()` stops with an error if a file is not an `.npy` file of a 2D array with enough columns (three for the rewards, four for the transition probabilities; further columns are ignored), or if a row holds a negative index or an index that is not an integer. Archives of several arrays (`.npz`, from `np.savez`) are not read. Save each array to an `.npy` file of its own.
 * File names that do not end in `.npy` are read as comma-separated files (see the *Quick start guide*).
