@@ -97,7 +97,7 @@ Both experiments ran on the same machine.
 * Operating System: macOS 27.0.1.
 * Processor: Apple M5, 10 cores.
 * Memory (RAM): 24GB
-* Storage: internal SSD (the files of the large models).
+* Storage: Internal SSD (the files of the large models).
 * Python version: 3.14.8.
 * MDPSolver version: 0.12.0.
 * pymdptoolbox version: 4.0b3 (with NumPy 2.5.3 and SciPy 1.18.1).
