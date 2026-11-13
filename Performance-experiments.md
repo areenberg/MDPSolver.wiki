@@ -1,4 +1,4 @@
-This page describes two experiments: the solution of large models (the examples in the README), and a comparison with *pymdptoolbox* (the benchmark).
+This page describes two experiments: The solution of large models (the examples in the README), and a comparison with *pymdptoolbox* (the benchmark).
 
 # Large models
 
