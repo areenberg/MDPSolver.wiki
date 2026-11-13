@@ -27,12 +27,12 @@ Select a custom MDP model with user-specified parameters.
 void mdp(discount=0.99,
         rewards=list(),
         rewardsElementwise=list(),
-        rewardsFromFile="rewards.csv",
+        rewardsFromFile="rewards.npy",
         tranMatWithZeros=list(),
         tranMatElementwise=list(),
         tranMatProbs=list(),
         tranMatColumns=list(),
-        tranMatFromFile="transitions.csv")
+        tranMatFromFile="transitions.npy")
 ```
 
 * `float discount`: The discount (often denoted $\lambda$). Must be chosen such that $0 < \lambda < 1$. Note that it only applies to the discounted reward optimality criterion (see the `solve` method below). 
