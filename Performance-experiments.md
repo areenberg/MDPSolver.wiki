@@ -47,7 +47,7 @@ We measured the runtime of the algorithms only: `solve()` in MDPSolver and `run(
 * Optimality criterion: Discounted reward ($\lambda=0.99$).
 * Tolerance ($\epsilon$): $1 \cdot 10^{-3}$ ($1 \cdot 10^{-4}$ for PI).
 * Partial evaluation limit: 100 (only used by MPI).
-* MDPSolver: in parallel (default) and on one thread.
+* MDPSolver: In parallel (default) and on one thread.
 
 ## Results
 
