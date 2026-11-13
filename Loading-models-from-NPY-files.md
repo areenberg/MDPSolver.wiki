@@ -11,7 +11,7 @@ Each file holds one 2D NumPy array, as `np.save` writes it. The rows may come in
 
 # A small example
 
-The model of the *Quick start guide*: three states with two actions each.
+The model of the *Quick start guide*: Three states with two actions each.
 
 ```python
 import numpy as np
