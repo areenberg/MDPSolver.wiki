@@ -7,7 +7,7 @@ The files hold the elementwise format, with one row per entry:
 * **Rewards:** One row per state and action, `[state, action, reward]`.
 * **Transition probabilities:** One row per non-zero probability, `[from_state, action, to_state, probability]`.
 
-Each file holds one 2D NumPy array, as `np.save` writes it. The rows may come in any order, and the states may have different numbers of actions. The files are given to the same arguments as comma-separated files, `rewardsFromFile` and `tranMatFromFile`: a file name ending in `.npy` is read as an `.npy` file.
+Each file holds one 2D NumPy array, as `np.save` writes it. The rows may come in any order, and the states may have different numbers of actions. The files are given to the same arguments as comma-separated files, `rewardsFromFile` and `tranMatFromFile`. A filename ending in `.npy` is read as an `.npy` file.
 
 # A small example
 
