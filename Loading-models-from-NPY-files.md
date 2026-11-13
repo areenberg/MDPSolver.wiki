@@ -4,8 +4,8 @@ MDPSolver can read the rewards and the transition probabilities from NumPy's `.n
 
 The files hold the elementwise format, with one row per entry:
 
-* **Rewards:** one row per state and action, `[state, action, reward]`.
-* **Transition probabilities:** one row per non-zero probability, `[from_state, action, to_state, probability]`.
+* **Rewards:** One row per state and action, `[state, action, reward]`.
+* **Transition probabilities:** One row per non-zero probability, `[from_state, action, to_state, probability]`.
 
 Each file holds one 2D NumPy array, as `np.save` writes it. The rows may come in any order, and the states may have different numbers of actions. The files are given to the same arguments as the comma-separated files, `rewardsFromFile` and `tranMatFromFile`: a file name ending in `.npy` is read as an `.npy` file.
 
