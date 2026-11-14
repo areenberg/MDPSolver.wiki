@@ -149,6 +149,29 @@ Return the entire value vector, as a NumPy array with the value (`float64`) of e
 array getValueVector()
 ```
 
+### `getGain()`
+
+Return the gain (the long-run average reward per period) after `solve()` with `criterion="average"`. After a run with the discounted reward criterion, it stops with an error.
+
+```python
+float getGain(bound=None)
+```
+
+* `string bound`: `None` returns the midpoint between a lower and an upper bound on the gain, and `"lower"` or `"upper"` returns the bound itself. The gain of the optimized policy and the optimal gain both lie between the bounds, which are less than the tolerance apart when `solve()` has converged.
+
+### `getBias()`
+
+Return the bias (the relative value) of a state after `solve()` with `criterion="average"`. Under the average reward criterion, only the differences between the values are meaningful, so the bias of a reference state is set to 0. After a run with the discounted reward criterion, it stops with an error.
+
+```python
+float getBias(stateIndex,referenceIndex=0)
+```
+
+* `int stateIndex`: State index of the requested bias.
+* `int referenceIndex`: State index of the reference state, whose bias is 0.
+
+A state outside the model stops with an error.
+
 ### `printPolicy()`
 
 Print the entire policy in the terminal.
@@ -167,14 +190,17 @@ void printValueVector()
 
 ### `saveToFile()`
 
-Save the optimized policy or value vector in a comma-separated file.
+Save the optimized policy or value vector in a NumPy `.npy` file or a comma-separated file.
 
 ```python
-void saveToFile(fileName="result.csv",type="policy")
+void saveToFile(fileName=None,type="policy",filetype="npy")
 ```
 
-* `string fileName`: The name of the file.
+* `string fileName`: The name of the file. By default `result.npy`, or `result.csv` when `filetype="csv"`.
 * `string type`: Use `"policy"` to save the policy and `"value"` to save the value vector.
+* `string filetype`: Use `"npy"` to save a NumPy `.npy` file, which `np.load` reads as the array that `getPolicy()` or `getValueVector()` returns, and `"csv"` to save a comma-separated file with a header line and one row per state (the state index, then the action index or the value). Upper case, e.g. `"NPY"`, works too.
+
+A file name ending in `.csv` with `filetype="npy"`, or in `.npy` with `filetype="csv"`, stops with an error.
 
 ### `getRuntime()`
 
