@@ -108,7 +108,7 @@ If a run does not converge, `solve()` issues a `mdpsolver.ConvergenceWarning` th
 
 Other Python threads keep running while `solve()` computes, so models in several threads are solved at the same time. The calls on one model object run one at a time.
 
-# Evaluate a policy
+# Evaluate
 
 Evaluate a policy without improving it: compute its value vector, and under the average reward criterion its gain and bias.
 
