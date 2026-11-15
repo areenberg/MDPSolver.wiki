@@ -7,7 +7,6 @@ MDPSolver runs on Python but contains a solver developed in C++. This makes the 
 3. Derive an $\epsilon$-optimal policy (`solve()`), or evaluate a given policy (`evaluate()`).
 4. Get the results (see options below).
 
-Call the methods in this order; otherwise MDPSolver stops with an error.
 
 # Model class
 
