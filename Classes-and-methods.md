@@ -110,7 +110,7 @@ Other Python threads keep running while `solve()` computes, so models in several
 
 # Evaluate
 
-Evaluate a policy without improving it: compute its value vector, and under the average reward criterion its gain and bias.
+Evaluate a policy (without optimization).
 
 ```python
 void evaluate(policy=list(),
@@ -129,13 +129,9 @@ void evaluate(policy=list(),
 * `string criterion`: The optimality criterion the policy is evaluated under. Choose between `"discounted"` (with the discount given to `mdp()`) and `"average"` reward.
 * `array initValueVector`: A 1D NumPy array or list with the initial value (`float`) of each state. By default, the evaluation starts from the values that a first run of `solve()` starts from, not from the values of an earlier run.
 
-The other arguments are those of `solve()`.
+The remaining arguments are the same as in `solve()`.
 
-The values are updated with the actions of the policy, as in the evaluation step of policy iteration, until an update changes them by less than the tolerance. With the discounted reward criterion, `"standard"` updates and `postProcessing=True`, the values then lie less than the tolerance below the values of the policy.
-
-The output methods then report the evaluated policy: `getPolicy()` returns the policy, `getValueVector()` its values, and `getGain()` and `getBias()` its gain and bias. `evaluate()` makes no policy improvement step, so `getIterations()` returns 0. A later run of `solve()` starts from this policy and value vector.
-
-Call `mdp()` before `evaluate()`, and give a policy unless `solve()` has run. Otherwise, `evaluate()` stops with an error, as it does for a policy or value vector of the wrong length and for an action that its state does not have. If a run does not converge, `evaluate()` issues a `mdpsolver.ConvergenceWarning`. Under the average reward criterion, this happens with periodic policies and with policies whose gain differs between states.
+The output methods report the evaluated policy. That is, `getPolicy()` returns the policy, `getValueVector()` its values, and `getGain()` and `getBias()` the policy's gain and bias. `evaluate()` makes no policy improvement step, so `getIterations()` returns 0. A later run of `solve()` starts from this policy and value vector.
 
 # Output
 
