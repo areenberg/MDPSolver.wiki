@@ -106,8 +106,6 @@ If a run does not converge, `solve()` issues a `mdpsolver.ConvergenceWarning` th
 
 `solve()` can be called several times on the same model object, e.g. with another algorithm or tolerance. Every run after the first starts from the policy and the value vector of the previous run (a warm start), unless `initPolicy` or `initValueVector` replace them. Whenever a run starts from the previous one, `solve()` prints a note that the model has been solved before. Create a new model object to start from the initial values.
 
-Other Python threads keep running while `solve()` computes, so models in several threads are solved at the same time. The calls on one model object run one at a time.
-
 # Evaluate
 
 Evaluate a policy (without optimization).
@@ -130,8 +128,6 @@ void evaluate(policy=list(),
 * `array initValueVector`: A 1D NumPy array or list with the initial value (`float`) of each state. By default, the evaluation starts from the values that a first run of `solve()` starts from, not from the values of an earlier run.
 
 The remaining arguments are the same as in `solve()`.
-
-The output methods report the evaluated policy. That is, `getPolicy()` returns the policy, `getValueVector()` its values, and `getGain()` and `getBias()` the policy's gain and bias. `evaluate()` makes no policy improvement step, so `getIterations()` returns 0. A later run of `solve()` starts from this policy and value vector.
 
 # Output
 
