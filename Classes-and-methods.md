@@ -4,7 +4,7 @@ MDPSolver runs on Python but contains a solver developed in C++. This makes the 
 
 1. Create a model object (`model()`).
 2. Select your MDP model (`mdp()`).
-3. Derive an $\epsilon$-optimal policy (`solve()`).
+3. Derive an $\epsilon$-optimal policy (`solve()`), or evaluate a given policy (`evaluate()`).
 4. Get the results (see options below).
 
 Call the methods in this order; otherwise MDPSolver stops with an error.
@@ -109,9 +109,38 @@ If a run does not converge, `solve()` issues a `mdpsolver.ConvergenceWarning` th
 
 Other Python threads keep running while `solve()` computes, so models in several threads are solved at the same time. The calls on one model object run one at a time.
 
+# Evaluate a policy
+
+Evaluate a policy without improving it: compute its value vector, and under the average reward criterion its gain and bias.
+
+```python
+void evaluate(policy=list(),
+      tolerance=1e-3,
+      update="standard",
+      criterion="discounted",
+      SORrelaxation=1.0,
+      initValueVector=list(),
+      verbose=False,
+      postProcessing=True,
+      makeFinalCheck=True,
+      parallel=True)
+```
+
+* `array policy`: A 1D NumPy array or list with the action index (`int`) of each state, i.e. `aidx = policy[sidx]`. Each element must be a valid action of its state. By default, the policy of the last run of `solve()` or `evaluate()`.
+* `string criterion`: The optimality criterion the policy is evaluated under. Choose between `"discounted"` (with the discount given to `mdp()`) and `"average"` reward.
+* `array initValueVector`: A 1D NumPy array or list with the initial value (`float`) of each state. By default, the evaluation starts from the values that a first run of `solve()` starts from, not from the values of an earlier run.
+
+The other arguments are those of `solve()`.
+
+The values are updated with the actions of the policy, as in the evaluation step of policy iteration, until an update changes them by less than the tolerance. With the discounted reward criterion, `"standard"` updates and `postProcessing=True`, the values then lie less than the tolerance below the values of the policy.
+
+The output methods then report the evaluated policy: `getPolicy()` returns the policy, `getValueVector()` its values, and `getGain()` and `getBias()` its gain and bias. `evaluate()` makes no policy improvement step, so `getIterations()` returns 0. A later run of `solve()` starts from this policy and value vector.
+
+Call `mdp()` before `evaluate()`, and give a policy unless `solve()` has run. Otherwise, `evaluate()` stops with an error, as it does for a policy or value vector of the wrong length and for an action that its state does not have. If a run does not converge, `evaluate()` issues a `mdpsolver.ConvergenceWarning`. Under the average reward criterion, this happens with periodic policies and with policies whose gain differs between states.
+
 # Output
 
-The output methods below can be used once `solve()` has run. Before that, they stop with an error.
+The output methods below can be used once `solve()` or `evaluate()` has run. Before that, they stop with an error.
 
 ### `getAction()`
 
@@ -151,17 +180,17 @@ array getValueVector()
 
 ### `getGain()`
 
-Return the gain (the long-run average reward per period) after `solve()` with `criterion="average"`. After a run with the discounted reward criterion, it stops with an error.
+Return the gain (the long-run average reward per period) after `solve()` or `evaluate()` with `criterion="average"`. After a run with the discounted reward criterion, it stops with an error.
 
 ```python
 float getGain(bound=None)
 ```
 
-* `string bound`: `None` returns the midpoint between a lower and an upper bound on the gain, and `"lower"` or `"upper"` returns the bound itself. The gain of the optimized policy and the optimal gain both lie between the bounds, which are less than the tolerance apart when `solve()` has converged.
+* `string bound`: `None` returns the midpoint between a lower and an upper bound on the gain, and `"lower"` or `"upper"` returns the bound itself. The gain of the optimized policy and the optimal gain both lie between the bounds (after `evaluate()`, the gain of the evaluated policy), which are less than the tolerance apart when the run has converged.
 
 ### `getBias()`
 
-Return the bias (the relative value) of a state after `solve()` with `criterion="average"`. Under the average reward criterion, only the differences between the values are meaningful, so the bias of a reference state is set to 0. After a run with the discounted reward criterion, it stops with an error.
+Return the bias (the relative value) of a state after `solve()` or `evaluate()` with `criterion="average"`. Under the average reward criterion, only the differences between the values are meaningful, so the bias of a reference state is set to 0. After a run with the discounted reward criterion, it stops with an error.
 
 ```python
 float getBias(stateIndex,referenceIndex=0)
@@ -212,7 +241,7 @@ float getRuntime()
 
 ### `getIterations()`
 
-Return the number of iterations (i.e. policy improvement steps).
+Return the number of iterations (i.e. policy improvement steps). After `evaluate()`, it is 0.
 
 ```python
 int getIterations()
@@ -220,7 +249,7 @@ int getIterations()
 
 ### `hasConverged()`
 
-Return whether the last run of `solve()` converged.
+Return whether the last run of `solve()` or `evaluate()` converged.
 
 ```python
 bool hasConverged()
