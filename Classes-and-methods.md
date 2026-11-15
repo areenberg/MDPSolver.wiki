@@ -24,13 +24,13 @@ Select a custom MDP model with user-specified parameters.
 
 ```python
 void mdp(discount=0.99,
-        rewards=list(),
-        rewardsElementwise=list(),
+        rewards=np.array([]),
+        rewardsElementwise=np.array([]),
         rewardsFromFile="rewards.npy",
-        tranMatWithZeros=list(),
-        tranMatElementwise=list(),
-        tranMatProbs=list(),
-        tranMatColumns=list(),
+        tranMatWithZeros=np.array([]),
+        tranMatElementwise=np.array([]),
+        tranMatProbs=np.array([]),
+        tranMatColumns=np.array([]),
         tranMatFromFile="transitions.npy")
 ```
 
@@ -79,8 +79,8 @@ void solve(algorithm="mpi",
       criterion="discounted",
       parIterLim=100,
       SORrelaxation=1.0,
-      initPolicy=list(),
-      initValueVector=list(),
+      initPolicy=np.array([]),
+      initValueVector=np.array([]),
       verbose=False,
       postProcessing=True,
       makeFinalCheck=True,
@@ -111,12 +111,12 @@ If a run does not converge, `solve()` issues a `mdpsolver.ConvergenceWarning` th
 Evaluate a policy (without optimization).
 
 ```python
-void evaluate(policy=list(),
+void evaluate(policy=np.array([]),
       tolerance=1e-3,
       update="standard",
       criterion="discounted",
       SORrelaxation=1.0,
-      initValueVector=list(),
+      initValueVector=np.array([]),
       verbose=False,
       postProcessing=True,
       makeFinalCheck=True,
